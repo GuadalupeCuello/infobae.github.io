@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle 2 Resumido - Infobae Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter for clean UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Grilla principal de 12 columnas */
+        .main-grid {
+            max-width: var(--max-width, 1200px);
+            margin: 40px auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+
+        .main-content {
+            grid-column: 1 / span 8;
+        }
+
+        .sidebar {
+            grid-column: 10 / span 3;
+            /* Deja 1 columna de gap entre el 8 y el 10 */
+        }
+
+        /* Estilos específicos del artículo en MODO RESUMIDO (OSCURO) */
+        .article-detail.summarized-mode {
+            background-color: #0b0c10;
+            color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .article-detail.summarized-mode h1 {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .article-detail.summarized-mode .subtitle {
+            font-size: 20px;
+            color: #cccccc;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .article-detail.summarized-mode .meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .article-detail.summarized-mode .meta-date {
+            font-size: 14px;
+            color: #cccccc;
+        }
+
+        .article-detail.summarized-mode .meta-time {
+            font-size: 14px;
+            font-weight: bold;
+            text-align: right;
+            color: #ffffff;
+        }
+
+        .article-detail.summarized-mode .meta-time span {
+            font-size: 16px;
+        }
+
+        .article-detail.summarized-mode p {
+            font-size: 16px;
+            /* Letra un poco más chica para el resumen */
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #ffffff;
+        }
+
+        .article-detail.summarized-mode strong {
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .main-img-container {
+            margin-bottom: 30px;
+        }
+
+        .main-img-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .article-detail.summarized-mode .caption {
+            font-size: 14px;
+            color: #aaaaaa;
+            padding-top: 10px;
+            border-top: 1px solid #444;
+            margin-top: 5px;
+        }
+
+        /* Sidebar - Lectura rapida */
+        .sidebar-lectura-rapida {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .sidebar-lectura-rapida h3 {
+            font-size: 18px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--infobae-orange, #F68E1E);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Sidebar - Resumen en 3 Minutos */
+        .sidebar h2 {
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .sidebar p.subtitle-resumen {
+            font-size: 14px;
+            color: var(--text-light, #555);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-card {
+            position: relative;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .sidebar-card img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            display: block;
+        }
+
+        .sidebar-card .icon-overlay {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background-color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #E1306C;
+            font-size: 16px;
+        }
+
+        /* También te puede interesar */
+        .tambien-interesar {
+            background-color: var(--infobae-orange, #F68E1E);
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 8px;
+        }
+
+        .tambien-interesar h2 {
+            color: white;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .tambien-interesar-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .tambien-card img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .tambien-card h4 {
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        /* Mas Noticias */
+        .mas-noticias h2 {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .mas-noticias-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .mas-noticias-grid .article-mini img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .mas-noticias-grid .article-mini h4 {
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Main Navigation Bar -->
+    <header class="top-header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="logo">infobae</div>
+            </div>
+            <nav class="main-nav">
+                <a href="#">Argentina</a>
+                <a href="#">Mundo</a>
+                <a href="#">Últimas Noticias</a>
+                <a href="resumen.html">Resumen del día</a>
+            </nav>
+            <div class="header-right">
+                <span class="date">11 Jun, 2026</span>
+                <span class="user-icon"><i class="fa-regular fa-user"></i></span>
+                <span class="undo-icon"><a href="index.html" style="color: inherit;"><i
+                            class="fa-solid fa-arrow-rotate-left"></i></a></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Grid (12 Columns) -->
+    <div class="main-grid">
+        <!-- Left Column: Main Content (8 Columns) -->
+        <main class="main-content">
+            <article class="article-detail summarized-mode">
+                <!-- Meta Info -->
+                <div class="meta">
+                    <div class="meta-date">9 Jun, 2026</div>
+                    <div class="meta-time">
+                        Tiempo estimado de lectura:<br>
+                        <span>01:00mins</span>
+                    </div>
+                </div>
+
+                <!-- Title & Subtitle -->
+                <h1>Hallaron muerto a un amigo de Martín Menem: la hipótesis de la viuda negra</h1>
+                <div class="subtitle">
+                    Se investiga el fallecimiento de un hombre de 40 años cercano al titular de la Cámara de Diputados.
+                    Qué se sabe hasta el momento.
+                </div>
+
+                <!-- Main Image 1 -->
+                <div class="main-img-container">
+                    <img src="tpinfobae/fotomenem.png" alt="Martin Menem">
+                    <div class="caption">
+                        Martín Menem, titular de la Cámara de Diputados (Foto: NA)
+                    </div>
+                </div>
+
+                <!-- Summarized Paragraphs -->
+                <p><strong>Hallazgo:</strong> Efectivos policiales hallaron el cuerpo sin vida de un hombre de 40 años,
+                    allegado a Martín Menem, en un departamento de la calle San Martín al 100 en el microcentro porteño.
+                </p>
+
+                <p><strong>La Escena:</strong> Aunque la puerta no estaba violentada y había orden, faltaban elementos
+                    de valor como el celular y dinero en efectivo. No se detectaron signos evidentes de violencia en el
+                    primer examen.</p>
+
+                <!-- Main Image 2 -->
+                <div class="main-img-container">
+                    <img src="tpinfobae/noticia2foto1.png" alt="Edificio">
+                    <div class="caption">
+                        El edificio donde fue hallado el cuerpo de la víctima, en el centro porteño
+                    </div>
+                </div>
+
+                <p><strong>Hipótesis "Viuda Negra":</strong> La principal línea investigativa apunta a que la víctima
+                    habría pactado una cita por medio de una aplicación (Tinder o Happn) y habría sido drogada para
+                    robarle sus pertenencias.</p>
+
+                <p><strong>Próximos Pasos:</strong> La autopsia y los análisis toxicológicos serán determinantes para
+                    confirmar si la víctima ingirió o le fue suministrada alguna sustancia. También se peritarán las
+                    cámaras de seguridad.</p>
+
+                <p><strong>Impacto:</strong> El trágico hecho generó profunda conmoción en el círculo íntimo del
+                    presidente de la Cámara de Diputados y vuelve a encender las alarmas sobre los peligros de los
+                    encuentros ocasionales y la inseguridad en CABA.</p>
+
+            </article>
+
+            <!-- También Te Puede Interesar -->
+            <div class="tambien-interesar">
+                <h2>OTROS RESUMENES</h2>
+                <div class="tambien-interesar-grid">
+                    <div class="tambien-card">
+                        <img src="tpinfobae/fotomenem.png" alt="Noticia 1">
+                        <h4>Hallaron muerto a un amigo de Martín Menem: la hipótesis de la viuda negra</h4>
+                    </div>
+                    <div class="tambien-card">
+                        <img src="tpinfobae/fotofutbol.png" alt="Noticia 2">
+                        <h4>Un prestigioso diario eligió los 10 mejores partidos en la historia de los Mundiales: los 3
+                            de Argentina</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mas Noticias Grid -->
+            <div class="mas-noticias">
+                <h2>MÁS NOTICIAS</h2>
+                <div class="mas-noticias-grid">
+                    <article class="article-mini">
+                        <img src="tpinfobae/fotoproyectominero.png" alt="News 1">
+                        <h4>Polémica por un megaproyecto minero que importará una ciudad para 5.000 trabajadores
+                            directamente de China</h4>
+                    </article>
+                    <article class="article-mini">
+                        <img src="tpinfobae/fotomenem.png" alt="News 2">
+                        <h4>Hallaron muerto a un amigo de Martín Menem: la hipótesis de la viuda negra</h4>
+                    </article>
+                    <article class="article-mini">
+                        <img src="tpinfobae/fotofutbol.png" alt="News 3">
+                        <h4>Un prestigioso diario eligió los 10 mejores partidos en la historia de los Mundiales: los 3
+                            de Argentina</h4>
+                    </article>
+                    <article class="article-mini">
+                        <img src="tpinfobae/fotoindio.png" alt="News 4">
+                        <h4>La autopsia del Indio Solari determinó que murió de un ACV hemorrágico</h4>
+                    </article>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar (3 Columns) -->
+        <aside class="sidebar">
+            <!-- Lectura Rápida -->
+            <div class="sidebar-lectura-rapida">
+                <h3>Lectura rápida</h3>
+                <!-- Toggle checked and redirects back to detalle2.html -->
+                <label class="switch">
+                    <input type="checkbox" id="lectura-rapida-toggle" checked
+                        onclick="window.location.href='detalle2.html'">
+                    <span class="slider"></span>
+                </label>
+                <div class="meta-time" style="text-align: center; width: 100%;">
+                    Tiempo estimado de lectura:<br>
+                    <span>01:00mins</span>
+                </div>
+            </div>
+
+            <!-- Resumen del día en 3 minutos -->
+            <h2>RESUMEN DEL DÍA<br>EN 3 MINUTOS</h2>
+            <p class="subtitle-resumen">Esto pasó desde que te fuiste</p>
+
+            <!-- Cards -->
+            <div class="sidebar-card">
+                <img src="historia/Instagram-post-11.png" alt="Historia 1">
+                <div class="icon-overlay"><i class="fa-brands fa-instagram"></i></div>
+            </div>
+            <div class="sidebar-card">
+                <img src="historia/Instagram post - 9.png" alt="Historia 2">
+                <div class="icon-overlay"><i class="fa-brands fa-instagram"></i></div>
+            </div>
+            <div class="sidebar-card">
+                <img src="historia/story digital.png" alt="Historia 3">
+                <div class="icon-overlay"><i class="fa-brands fa-instagram"></i></div>
+            </div>
+            <div class="sidebar-card">
+                <img src="historia/lospaross.png" alt="Historia 4">
+                <div class="icon-overlay"><i class="fa-brands fa-instagram"></i></div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- SITE FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-logo">infobae</div>
+            <div class="social-icons">
+                <a href="#" class="social-icon telegram"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#" class="social-icon linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="social-icon facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="social-icon x-twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" class="social-icon instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-icon youtube"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

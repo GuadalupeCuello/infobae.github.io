@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle Mobile - Infobae Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Force Mobile Layout */
+        body {
+            background-color: #222;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 480px !important;
+            margin: 0 auto !important;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+            background-color: white;
+            overflow-x: hidden;
+        }
+
+        .main-grid {
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        .main-content {
+            border-right: none !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            padding: 15px !important;
+        }
+
+        .sidebar {
+            display: none !important;
+        }
+
+        /* Hide the default sidebar on mobile detail */
+        .footer {
+            display: flex !important;
+            flex-direction: column !important;
+            text-align: center !important;
+            padding: 20px !important;
+        }
+
+        .footer-social {
+            position: static !important;
+            margin-top: 20px !important;
+            justify-content: center !important;
+        }
+
+        .category-nav {
+            display: none !important;
+        }
+
+        /* Detail screenshot doesn't show it */
+        .article-detail h1 {
+            font-size: 28px !important;
+        }
+
+        .horizontal-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding-bottom: 10px;
+            scroll-snap-type: x mandatory;
+        }
+
+        .horizontal-scroll>div,
+        .horizontal-scroll>a {
+            flex: 0 0 85%;
+            scroll-snap-align: start;
+        }
+
+        .mas-noticias .horizontal-scroll>div,
+        .mas-noticias .horizontal-scroll>a {
+            flex: 0 0 45%;
+        }
+
+        .tambien-interesar {
+            padding: 15px !important;
+            margin: 15px -15px !important;
+            border-radius: 0 !important;
+        }
+
+        /* Specific styles for detalle.html */
+        .article-detail {
+            padding-right: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .main-content.summarized-mode {
+            background-color: #000c2d;
+            color: white;
+            border-right: none;
+        }
+
+        .main-content.summarized-mode p {
+            color: white;
+        }
+
+        .main-content.summarized-mode .subtitle {
+            color: #ddd;
+        }
+
+        .main-content.summarized-mode .meta {
+            color: #ccc;
+        }
+
+        .article-detail .meta {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: flex-start;
+            gap: 20px;
+        }
+
+        .article-detail .meta span {
+            font-weight: bold;
+        }
+
+        .article-detail h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+
+        .article-detail .subtitle {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .article-detail .main-img-container {
+            margin-bottom: 20px;
+        }
+
+        .article-detail .main-img-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .article-detail .caption {
+            font-size: 12px;
+            color: #777;
+            margin-top: 5px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .main-content.summarized-mode .caption {
+            color: #bbb;
+            border-bottom: 1px solid #444;
+        }
+
+        .article-detail p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #222;
+        }
+
+        .article-detail .video-container {
+            margin: 30px 0;
+            background-color: #000;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .article-detail .video-container img {
+            opacity: 0.7;
+        }
+
+        .article-detail .video-container .play-btn {
+            position: absolute;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 15px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Sidebar specific adjustments */
+        .sidebar-lectura-rapida {
+            background-color: transparent;
+            color: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar-lectura-rapida h3 {
+            font-size: 18px;
+            text-transform: none;
+            margin-bottom: 15px;
+        }
+
+        /* Toggle Switch CSS */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+            margin-bottom: 15px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: white;
+            border: 2px solid #001f5c;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 2px;
+            bottom: 2px;
+            background-color: #001f5c;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: #001f5c;
+            border-color: white;
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
+            background-color: white;
+        }
+
+        .sidebar-lectura-rapida .time {
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            display: block;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="top-header-left">
+                <span class="logo">infobae</span>
+                <a href="#">Argentina</a>
+                <a href="#">Mundo</a>
+                <a href="#">Últimas Noticias</a>
+                <a href="resumen.html">Resumen del día</a>
+            </div>
+            <div class="top-header-right">
+                <span>11 Jun, 2026</span>
+                <span style="font-size: 18px; margin-left: 10px;">👤</span>
+                <a href="index-mobile.html"
+                    style="color: white; text-decoration: none; font-size: 24px; margin-left: 10px; line-height: 1;"
+                    title="Volver">↩️</a>
+            </div>
+        </header>
+
+        <!-- Mobile Lectura Rapida -->
+        <div class="sidebar-lectura-rapida" style="background-color: #f58220; border-bottom: none; padding: 20px 15px;">
+            <h3 style="font-weight: bold; margin-bottom: 5px;">Lectura rapida</h3>
+            <label class="switch" style="margin-bottom: 5px;">
+                <input type="checkbox" id="lectura-rapida-toggle-mobile">
+                <span class="slider"></span>
+            </label>
+            <div style="text-align: left; color: white; font-size: 14px; margin-top: 5px;">9 Jun, 2026</div>
+            <div style="text-align: center; color: white; font-weight: bold; font-size: 16px; margin-top: 10px;">
+                Tiempo estimado de lectura:<br>02:00mins
+            </div>
+        </div>
+
+        <!-- Category Nav -->
+        <nav class="category-nav">
+            <ul>
+                <li><a href="resumen.html">RESUMEN DEL DIA</a></li>
+                <li><a href="#">ECONOMIA</a></li>
+                <li><a href="#">POLITICA</a></li>
+                <li><a href="#">DEPORTES</a></li>
+                <li><a href="#">CULTURA</a></li>
+                <li><a href="#">SOCIEDAD</a></li>
+                <li><a href="#">CIENTIFICA</a></li>
+                <li><a href="#">FARANDULA</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Left Content (Detail) -->
+            <main class="main-content">
+                <article class="article-detail">
+                    <div id="content-full">
+                        <div class="meta">
+                            <span>9 Jun, 2026</span>
+                            <span>Tiempo estimado de lectura: 05:00mins</span>
+                        </div>
+
+                        <h1>Hallaron muerto a un amigo de Martín Menem: la hipótesis de la viuda negra</h1>
+                        <div class="subtitle" style="font-weight: normal; font-size: 18px; margin-bottom: 20px;">
+                            El ciudadano venezolano de 46 años Daniel Antonio Osorio Peñaloza fue encontrado sin vida
+                            sobre una cama y semidesnudo. Cómo fueron las últimas horas. Analizan las cámaras de
+                            seguridad de la zona
+                        </div>
+
+                        <div class="main-img-container">
+                            <img src="tpinfobae/fotomenem.png" alt="Martin Menem">
+                            <div class="caption">Un colaborador de Martín Menem fue encontrado muerto en su casa del
+                                barrio porteño de Caballito</div>
+                        </div>
+
+                        <p>Daniel Antonio Osorio Peñaloza, un ciudadano venezolano de 46 años que se desempeñaba como
+                            gerente de GenTech Argentina, la empresa fundada por el presidente de la Cámara de
+                            Diputados, Martín Menem, fue encontrado muerto este domingo en su departamento del barrio
+                            porteño de Caballito. La Justicia investiga las circunstancias del fallecimiento y una de
+                            las hipótesis bajo análisis apunta a que pudo haber sido víctima de una viuda negra.</p>
+
+                        <p>La investigación quedó a cargo de la Fiscalía Nacional en lo Criminal y Correccional N° 22,
+                            que conduce el fiscal Marcelo Cubría. Las actuaciones son supervisadas por el Juzgado
+                            Nacional en lo Criminal y Correccional N° 40, a cargo de la jueza Paula González.</p>
+
+                        <p>Según reconstruyeron fuentes con acceso a la investigación ante Infobae, las últimas horas de
+                            Osorio Peñaloza comenzaron el viernes por la noche, cuando compartió una cena junto a Menem
+                            y otro ejecutivo de la compañía. Más tarde, los dos directivos continuaron la noche en un
+                            bar de Palermo.</p>
+
+                        <div class="main-img-container" style="margin-top: 20px;">
+                            <img src="tpinfobae/noticia2foto1.png" alt="Edificio">
+                            <div class="caption">El colaborador de Martín Menem vivía en la Avenida Díaz Vélez, cerca
+                                del Cid Campeador</div>
+                        </div>
+
+                        <p>La última conexión registrada en el teléfono celular del empresario fue a las 7:30 del
+                            sábado. A partir de ese momento dejó de responder mensajes y llamados. El silencio se
+                            prolongó durante toda la jornada y se extendió hasta la mañana siguiente, cuando una persona
+                            de su entorno, que tenía llave de la vivienda, decidió acercarse al departamento para
+                            verificar que estuviera bien.</p>
+
+                        <p>Al ingresar al inmueble encontró a Osorio Peñaloza sin vida sobre la cama y dio aviso
+                            inmediato a la Policía de la Ciudad y al SAME. Cuando Martín Menem fue informado de la
+                            situación, se trasladó hasta el edificio de la avenida Díaz Vélez, cerca del monumento al
+                            Cid Campeador. Sin embargo, según señalaron fuentes consultadas por este medio, llegó cuando
+                            ya trabajaban los servicios de emergencia y nunca ingresó al departamento donde se
+                            encontraba el cuerpo.</p>
+
+                        <h3 style="margin-top:20px;margin-bottom:10px;">El vínculo con Menem y su rol en la empresa</h3>
+
+                        <p>La muerte de Osorio Peñaloza generó conmoción en el entorno empresarial y político cercano a
+                            Menem. El ejecutivo mantenía una relación de confianza con el presidente de la Cámara baja
+                            desde hacía más de una década y era considerado una pieza central dentro de la estructura de
+                            GenTech Argentina, una compañía dedicada a la comercialización de suplementos dietarios y
+                            productos vinculados al bienestar físico.</p>
+
+                        <p>Fuentes consultadas por Infobae señalaron que el vínculo entre ambos se remontaba a los
+                            primeros años de desarrollo de la empresa. Osorio Peñaloza comenzó en tareas operativas y,
+                            con el paso del tiempo, asumió mayores responsabilidades hasta convertirse en uno de los
+                            principales ejecutivos de la firma. “Daniel había empezado llevando y trayendo las cajas.
+                            Empezaron todo de cero”, contaron a este medio desde el círculo del dirigente libertario.
+                        </p>
+
+                        <p>Con el desembarco de Menem en la actividad política y, más tarde, en la presidencia de la
+                            Cámara de Diputados, Osorio Peñaloza quedó al frente de buena parte de la administración
+                            cotidiana de la compañía y fue considerado uno de los hombres de mayor confianza del
+                            dirigente riojano.</p>
+
+                        <p>Por esa razón, quienes conocían la relación entre ambos describieron el impacto que produjo
+                            la noticia dentro de su círculo más cercano. La muerte del empresario ocurrió, además, en
+                            momentos en que continuaba participando activamente de reuniones vinculadas a la gestión de
+                            la empresa.</p>
+
+                        <h3 style="margin-top:20px;margin-bottom:10px;">La cronología bajo análisis y el hallazgo</h3>
+
+                        <p>La reconstrucción que realizan los investigadores ubicó el comienzo de la secuencia bajo
+                            análisis durante la noche del viernes.</p>
+
+                        <p>Según pudo reconstruir este medio, Osorio Peñaloza participó de una cena junto a Menem y otro
+                            directivo de la compañía. El encuentro se realizó en la vivienda del presidente de la Cámara
+                            de Diputados.</p>
+
+                        <p>Luego de la cena, Osorio Peñaloza y el otro ejecutivo decidieron continuar la noche en un bar
+                            ubicado en la zona de Palermo. Esa salida constituyó el último registro conocido de la
+                            actividad social del empresario antes de desaparecer del radar de familiares, amigos y
+                            compañeros de trabajo.</p>
+                        <p>Los investigadores establecieron que la última actividad detectada en su teléfono celular
+                            quedó registrada a las 7:30 del sábado. Ese dato se transformó en una de las principales
+                            referencias temporales de la causa.</p>
+
+                        <p>A partir de entonces, nadie logró volver a comunicarse con él.</p>
+
+                        <p>Durante las horas siguientes comenzaron los intentos de contacto. Mensajes de texto, llamados
+                            telefónicos y otras comunicaciones quedaron sin respuesta. En un primer momento la situación
+                            no generó alarma. Con el paso del tiempo y la ausencia total de actividad, el cuadro terminó
+                            por despertar preocupación.</p>
+
+                        <p>Quienes trabajaban con él lo describieron como una persona extremadamente activa y conectada
+                            de forma permanente. Por esa razón, el silencio absoluto durante más de un día completo
+                            resultó llamativo para quienes mantenían contacto frecuente con él.</p>
+
+                        <p>La inquietud creció durante la mañana del domingo.</p>
+
+                        <p>Fue entonces cuando una persona de su entorno más cercano, que disponía de una llave del
+                            departamento, resolvió acercarse hasta el inmueble ubicado sobre la avenida Díaz Vélez para
+                            verificar personalmente que no estuviera atravesando algún problema de salud.</p>
+
+                        <p>La decisión permitió descubrir el hecho.</p>
+
+                        <p>Según reconstruyeron fuentes con acceso a la investigación, Osorio Peñaloza fue encontrado
+                            sobre la cama de su habitación, sin signos vitales. Algunas fuentes señalaron además que el
+                            cuerpo estaba boca abajo cuando fue hallado y semidesnudo.</p>
+
+                        <p>La persona que ingresó al departamento dio aviso inmediato a las autoridades.</p>
+
+                        <p>Minutos después llegaron efectivos de la Policía de la Ciudad y personal del SAME. Los
+                            médicos constataron el fallecimiento y activaron el protocolo correspondiente para preservar
+                            la escena y permitir el trabajo de los peritos.</p>
+
+                        <p>A partir de ese momento comenzó formalmente la investigación judicial.</p>
+
+                        <p>Los investigadores realizaron relevamientos dentro del departamento, iniciaron la
+                            recopilación de testimonios y avanzaron sobre elementos que podrían resultar relevantes para
+                            determinar qué ocurrió durante las horas previas a la muerte.</p>
+
+                        <p>Mientras se desarrollaban esas primeras actuaciones, Martín Menem recibió la noticia.</p>
+
+                        <p>Fuentes con acceso a la investigación explicaron que el dirigente se trasladó hasta el
+                            edificio apenas fue informado de la situación. Sin embargo, remarcaron que cuando llegó al
+                            lugar la Policía de la Ciudad y el SAME ya trabajaban en el inmueble.</p>
+
+                        <p>Ese punto adquirió relevancia por las especulaciones que circularon en redes sociales durante
+                            las últimas horas.</p>
+
+                        <p>Las fuentes consultadas por Infobae fueron terminantes: Menem no ingresó al departamento
+                            donde se encontraba el cuerpo.</p>
+
+                        <p>Según la reconstrucción realizada por los investigadores, permaneció en sectores comunes del
+                            edificio mientras se desarrollaban las actuaciones iniciales y luego se retiró.</p>
+
+                        <p>La explicación de su presencia en el lugar quedó vinculada a la relación personal y
+                            profesional que mantenía con Osorio Peñaloza.</p>
+
+                        <div class="main-img-container" style="margin-top: 20px;">
+                            <img src="tpinfobae/noticia2foto2.png" alt="Gentech">
+                        </div>
+
+                        <h3 style="margin-top:20px;margin-bottom:10px;">La hipótesis y los peritajes pendientes</h3>
+
+                        <p>La causa avanzó sobre una serie de medidas destinadas a reconstruir las últimas horas de vida
+                            del empresario.</p>
+
+                        <p>Entre ellas figuran el análisis de cámaras de seguridad públicas y privadas, el relevamiento
+                            de movimientos, el estudio de dispositivos electrónicos y la reconstrucción de las personas
+                            que pudieron haber tenido contacto con Osorio Peñaloza durante las horas previas a su
+                            fallecimiento.</p>
+                        <p>En ese contexto apareció una de las hipótesis que analizan los investigadores.</p>
+
+                        <p>Fuentes con acceso a la causa señalaron que una de las líneas de investigación apunta a
+                            determinar si Osorio Peñaloza pudo haber sido víctima de una "viuda negra".</p>
+
+                        <p>La modalidad delictiva consiste, por lo general, en que una persona seduzca a la víctima con
+                            el objetivo de lograr acceso a su vivienda para drogarla y concretar un robo u otro delito.
+                        </p>
+
+                        <p>Por el momento, los investigadores evitaron dar por acreditada esa hipótesis y sostuvieron
+                            que todavía es prematuro extraer conclusiones definitivas. Sin embargo, la posibilidad forma
+                            parte de las líneas de trabajo abiertas dentro del expediente.</p>
+
+                        <p>La revisión de las cámaras de seguridad del edificio y de las inmediaciones, así como el
+                            análisis de los movimientos registrados durante la madrugada y la mañana del sábado,
+                            aparecen entre las medidas más importantes para intentar confirmar o descartar esa
+                            hipótesis.</p>
+
+                        <p>Los resultados de los estudios forenses también serán determinantes.</p>
+
+                        <p>La autopsia ya fue realizada y sus conclusiones preliminares forman parte del expediente. No
+                            obstante, todavía restan exámenes complementarios y estudios toxicológicos cuyos resultados
+                            podrían resultar decisivos para establecer con precisión la causa de muerte.</p>
+
+                        <p>Por esa razón, la investigación continúa bajo la calificación de muerte dudosa mientras se
+                            incorporan nuevas pruebas y se completan los peritajes pendientes.</p>
+
+                        <p>La principal incógnita de la causa sigue concentrada en el período comprendido entre las 7:30
+                            del sábado, momento en que se registró la última actividad conocida del teléfono celular de
+                            Osorio Peñaloza, y la mañana del domingo, cuando fue hallado sin vida en su departamento.
+                        </p>
+
+                        <p>Esas más de veinticuatro horas representan hoy el tramo más oscuro de una investigación que
+                            busca reconstruir paso a paso qué ocurrió con uno de los principales ejecutivos de la
+                            empresa fundada por Martín Menem y cuya muerte conmocionó al entorno empresarial y político.
+                        </p>
+
+                        <!-- Tambien te puede interesar -->
+                        <div class="tambien-interesar"
+                            style="background-color: var(--primary-orange); color: white; padding: 15px; border-radius: 10px; margin-top: 30px;">
+                            <h2
+                                style="text-align: center; text-transform: uppercase; font-size: 20px; font-weight: normal; margin-bottom: 15px;">
+                                Tambien te puede interesar</h2>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <div>
+                                    <img src="tpinfobae/fotomenem.png" alt="Noticia 1"
+                                        style="width: 100%; display: block;">
+                                    <div style="font-weight: bold; font-size: 14px; margin-top: 5px;">Hallaron muerto a
+                                        un
+                                        amigo de Martin Menem: la hipótesis de la viuda negra</div>
+                                </div>
+                                <div>
+                                    <img src="tpinfobae/fotofutbol.png" alt="Noticia 2"
+                                        style="width: 100%; display: block;">
+                                    <div style="font-weight: bold; font-size: 14px; margin-top: 5px;">Un prestigioso
+                                        diario
+                                        eligió los 10 mejores partidos en la historia de los Mundiales: los 3 de
+                                        Argentina
+                                        en el ranking</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mas noticias -->
+                        <div class="mas-noticias" style="margin-top: 30px;">
+                            <h2
+                                style="text-align: center; text-transform: uppercase; font-size: 20px; font-weight: normal; margin-bottom: 20px;">
+                                Mas Noticias</h2>
+                            <div class="horizontal-scroll">
+                                <!-- Row 1 -->
+                                <div class="article-tiny">
+                                    <img src="tpinfobae/fotoproyectominero.png" alt="News 1"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">Polémica por un megaproyecto
+                                        minero que importará una ciudad para 5.000 trabajadores directamente de China
+                                    </h4>
+                                </div>
+                                <div class="article-tiny">
+                                    <img src="tpinfobae/fotomenem.png" alt="News 2"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">Hallaron muerto a un amigo
+                                        de
+                                        Martín Menem: la hipótesis de la viuda negra</h4>
+                                </div>
+                                <div class="article-tiny">
+                                    <img src="tpinfobae/fotofutbol.png" alt="News 3"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">Un prestigioso diario eligió
+                                        los
+                                        10 mejores partidos en la historia de los Mundiales: los 3 de Argentina</h4>
+                                </div>
+                                <div class="article-tiny">
+                                    <img src="tpinfobae/fotoindio.png" alt="News 4"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">La autopsia del Indio Solari
+                                        determinó que murió de un ACV hemorrágico</h4>
+                                </div>
+                                <!-- Row 2 -->
+                                <div class="article-tiny">
+                                    <img src="tpinfobae/fotoproyectominero.png" alt="News 1"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">Polémica por un megaproyecto
+                                        minero que importará una ciudad para 5.000 trabajadores directamente de China
+                                    </h4>
+                                </div>
+                                <div class="article-tiny">
+                                    <img src="tpinfobae/fotomenem.png" alt="News 2"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">Hallaron muerto a un amigo
+                                        de
+                                        Martín Menem: la hipótesis de la viuda negra</h4>
+                                </div>
+                                <div class="article-tiny">
+                                    <img src="tpinfobae/fotofutbol.png" alt="News 3"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">Un prestigioso diario eligió
+                                        los
+                                        10 mejores partidos en la historia de los Mundiales: los 3 de Argentina</h4>
+                                </div>
+                                <div class="article-tiny">
+                                    <img src="tpinfobae/fotoindio.png" alt="News 4"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">La autopsia del Indio Solari
+                                        determinó que murió de un ACV hemorrágico</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div><!-- end content-full -->
+
+                    <div id="content-summarized" style="display:none;">
+                        <div class="meta">
+                            <span>9 Jun, 2026</span>
+                            <span>Tiempo estimado de lectura: 01:00mins</span>
+                        </div>
+
+                        <h1>Hallaron muerto a un amigo de Martín Menem: la hipótesis de la viuda negra</h1>
+
+                        <div class="subtitle">
+                            Se investiga el fallecimiento de un hombre de 40 años cercano al titular de la Cámara de
+                            Diputados. Qué se sabe hasta el momento.
+                        </div>
+
+                        <div class="main-img-container">
+                            <img src="tpinfobae/noticia2foto1.png" alt="Martin Menem">
+                            <div class="caption">Martín Menem, titular de la Cámara de Diputados (Foto: NA)</div>
+                        </div>
+
+                        <p><strong>Hallazgo:</strong> Efectivos policiales hallaron el cuerpo sin vida de un hombre de
+                            40 años, allegado a Martín Menem, en un departamento de la calle San Martín al 100 en el
+                            microcentro porteño.</p>
+
+                        <p><strong>La Escena:</strong> Aunque la puerta no estaba violentada y había orden, faltaban
+                            elementos de valor como el celular y dinero en efectivo. No se detectaron signos evidentes
+                            de violencia en el primer examen.</p>
+
+                        <div class="main-img-container" style="margin-top: 20px;">
+                            <img src="tpinfobae/noticia2foto2.png" alt="Edificio">
+                            <div class="caption">El edificio donde fue hallado el cuerpo de la víctima, en el centro
+                                porteño</div>
+                        </div>
+
+                        <p><strong>Hipótesis "Viuda Negra":</strong> La principal línea investigativa apunta a que la
+                            víctima habría pactado una cita por medio de una aplicación (Tinder o Happn) y habría sido
+                            drogada para robarle sus pertenencias.</p>
+
+                        <p><strong>Próximos Pasos:</strong> La autopsia y los análisis toxicológicos serán determinantes
+                            para confirmar si la víctima ingirió o le fue suministrada alguna sustancia. También se
+                            peritarán las cámaras de seguridad.</p>
+
+                        <p><strong>Impacto:</strong> El trágico hecho generó profunda conmoción en el círculo íntimo del
+                            presidente de la Cámara de Diputados y vuelve a encender las alarmas sobre los peligros de
+                            los encuentros ocasionales y la inseguridad en CABA.</p>
+
+                        <div class="video-container">
+                            <img src="tpinfobae/noticia1foto1.png" alt="Video">
+                            <div class="play-btn">▶</div>
+                        </div>
+
+                        <!-- Otros resumenes -->
+                        <div class="tambien-interesar"
+                            style="background-color: var(--primary-orange); color: white; padding: 15px; border-radius: 10px; margin-top: 30px;">
+                            <h2
+                                style="text-align: center; text-transform: uppercase; font-size: 20px; font-weight: normal; margin-bottom: 15px;">
+                                Otros Resumenes</h2>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <div>
+                                    <img src="tpinfobae/fotomenem.png" alt="Noticia 1"
+                                        style="width: 100%; display: block;">
+                                    <div style="font-weight: bold; font-size: 14px; margin-top: 5px;">Hallaron muerto a
+                                        un amigo de Martin Menem: la hipótesis de la viuda negra</div>
+                                </div>
+                                <div>
+                                    <img src="tpinfobae/fotofutbol.png" alt="Noticia 2"
+                                        style="width: 100%; display: block;">
+                                    <div style="font-weight: bold; font-size: 14px; margin-top: 5px;">Un prestigioso
+                                        diario eligió los 10 mejores partidos en la historia de los Mundiales: los 3 de
+                                        Argentina en el ranking</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mas noticias (dup) -->
+                        <div class="mas-noticias" style="margin-top: 30px;">
+                            <h2
+                                style="text-align: center; text-transform: uppercase; font-size: 20px; font-weight: normal; margin-bottom: 20px;">
+                                Mas Noticias</h2>
+                            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
+                                <div class="article-tiny"><img src="tpinfobae/fotoproyectominero.png" alt="News 1"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">Polémica por un megaproyecto
+                                        minero que importará una ciudad para 5.000 trabajadores directamente de China
+                                    </h4>
+                                </div>
+                                <div class="article-tiny"><img src="tpinfobae/fotomenem.png" alt="News 2"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">Hallaron muerto a un amigo
+                                        de Martín Menem: la hipótesis de la viuda negra</h4>
+                                </div>
+                                <div class="article-tiny"><img src="tpinfobae/fotofutbol.png" alt="News 3"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">Un prestigioso diario eligió
+                                        los 10 mejores partidos en la historia de los Mundiales: los 3 de Argentina</h4>
+                                </div>
+                                <div class="article-tiny"><img src="tpinfobae/fotoindio.png" alt="News 4"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">La autopsia del Indio Solari
+                                        determinó que murió de un ACV hemorrágico</h4>
+                                </div>
+                                <div class="article-tiny"><img src="tpinfobae/fotoproyectominero.png" alt="News 1"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">Polémica por un megaproyecto
+                                        minero que importará una ciudad para 5.000 trabajadores directamente de China
+                                    </h4>
+                                </div>
+                                <div class="article-tiny"><img src="tpinfobae/fotomenem.png" alt="News 2"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">Hallaron muerto a un amigo
+                                        de Martín Menem: la hipótesis de la viuda negra</h4>
+                                </div>
+                                <div class="article-tiny"><img src="tpinfobae/fotofutbol.png" alt="News 3"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">Un prestigioso diario eligió
+                                        los 10 mejores partidos en la historia de los Mundiales: los 3 de Argentina</h4>
+                                </div>
+                                <div class="article-tiny"><img src="tpinfobae/fotoindio.png" alt="News 4"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">La autopsia del Indio Solari
+                                        determinó que murió de un ACV hemorrágico</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </article>
+            </main>
+
+            <!-- Right Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-lectura-rapida">
+                    <h3>Lectura rapida</h3>
+                    <label class="switch">
+                        <input type="checkbox" id="lectura-rapida-toggle">
+                        <span class="slider"></span>
+                    </label>
+                    <div class="time" style="display:block; text-align:center;">
+                        Tiempo estimado de<br>lectura:<br>01:00mins
+                    </div>
+                </div>
+
+                <h2>RESUMEN DEL DIA EN 3 MINUTOS</h2>
+                <p>Esto pasó desde que te fuiste</p>
+
+                <!-- Sidebar Cards -->
+                <div class="sidebar-card">
+                    <img src="historia/Instagram post - 11.png" style="width: 100%; height: auto; display: block;">
+                    <div class="icon">★</div>
+                </div>
+                <div class="sidebar-card">
+                    <img src="historia/Instagram post - 9.png" style="width: 100%; height: auto; display: block;">
+                    <div class="icon">★</div>
+                </div>
+                <div class="sidebar-card">
+                    <img src="historia/story digital.png" style="width: 100%; height: auto; display: block;">
+                    <div class="icon">★</div>
+                </div>
+                <div class="sidebar-card">
+                    <img src="historia/lospaross.png" style="width: 100%; height: auto; display: block;">
+                    <div class="icon">★</div>
+                </div>
+                <div class="sidebar-card">
+                    <img src="historia/historias.gif" style="width: 100%; height: auto; display: block;">
+                    <div class="icon">★</div>
+                </div>
+                <br>
+                <p style="font-weight: bold; border-top: 1px solid rgba(255,255,255,0.5); padding-top: 10px;">Por si
+                    queres ver de nuevo</p>
+                <div class="sidebar-card">
+                    <img src="historia/Un senador libertario reveló que Adorni les explicó cuál es su situación judicial durante las reuniones en la Rosada.png"
+                        style="width: 100%; height: auto; display: block;">
+                    <div class="icon">★</div>
+                </div>
+                <div class="sidebar-card">
+                    <video src="historia/Argentina volvió a entrenarse tras el triunfo ante Austria.mp4"
+                        style="width: 100%; height: auto; display: block;" autoplay loop muted></video>
+                    <div class="icon">★</div>
+                </div>
+                <div class="sidebar-card">
+                    <img src="historia/3 (1).png" style="width: 100%; height: auto; display: block;">
+                    <div class="icon">★</div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="footer-logo">infobae</div>
+            <div class="social-icons">
+                <div class="social-circle bg-telegram"><img src="fotos/telegrama 1.svg" alt=""></div>
+                <div class="social-circle bg-linkedin"><img src="fotos/linkedin 1.svg" alt=""></div>
+                <div class="social-circle bg-facebook"><img src="fotos/facebook 1.svg" alt=""></div>
+                <div class="social-circle bg-x"><img src="fotos/gorjeo 1.svg" alt=""></div>
+                <div class="social-circle bg-instagram"><img src="fotos/instagram 1.svg" alt=""></div>
+                <div class="social-circle bg-youtube"><img src="fotos/youtube 2.svg" alt=""></div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('lectura-rapida-toggle-mobile').addEventListener('change', function () {
+            var fullContent = document.getElementById('content-full');
+            var sumContent = document.getElementById('content-summarized');
+            var mainCol = document.querySelector('.main-content');
+
+            if (this.checked) {
+                fullContent.style.display = 'none';
+                sumContent.style.display = 'block';
+                mainCol.classList.add('summarized-mode');
+            } else {
+                fullContent.style.display = 'block';
+                sumContent.style.display = 'none';
+                mainCol.classList.remove('summarized-mode');
+            }
+        });
+    </script>
+</body>
+
+</html>

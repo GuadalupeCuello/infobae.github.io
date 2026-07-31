@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle - Infobae Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter for clean UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Grilla principal de 12 columnas */
+        .main-grid {
+            max-width: var(--max-width, 1200px);
+            margin: 40px auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+
+        .main-content {
+            grid-column: 1 / span 8;
+        }
+
+        .sidebar {
+            grid-column: 10 / span 3;
+            /* Deja 1 columna de gap entre el 8 y el 10 */
+        }
+
+        /* Estilos específicos del artículo */
+        .article-detail h1 {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .article-detail .subtitle {
+            font-size: 20px;
+            color: var(--text-light, #555);
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .article-detail .meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .meta-date {
+            font-size: 14px;
+            color: var(--text-light, #555);
+        }
+
+        .meta-time {
+            font-size: 14px;
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .meta-time span {
+            font-size: 16px;
+        }
+
+        .article-detail p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #111;
+        }
+
+        .main-img-container {
+            margin-bottom: 30px;
+        }
+
+        .main-img-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .caption {
+            font-size: 14px;
+            color: var(--text-light, #555);
+            padding-top: 10px;
+            border-top: 1px solid #ccc;
+            margin-top: 5px;
+        }
+
+        /* Video Container */
+        .video-container {
+            position: relative;
+            margin: 30px 0;
+            background-color: #000;
+        }
+
+        .video-container img {
+            width: 100%;
+            display: block;
+            opacity: 0.7;
+        }
+
+        .play-btn {
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .video-caption {
+            background-color: var(--infobae-orange, #F68E1E);
+            color: white;
+            padding: 12px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 18px;
+            text-transform: uppercase;
+        }
+
+        /* Sidebar - Lectura rapida */
+        .sidebar-lectura-rapida {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .sidebar-lectura-rapida h3 {
+            font-size: 18px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--infobae-orange, #F68E1E);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Sidebar - Resumen en 3 Minutos */
+        .sidebar h2 {
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .sidebar p.subtitle-resumen {
+            font-size: 14px;
+            color: var(--text-light, #555);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-card {
+            position: relative;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .sidebar-card img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            display: block;
+        }
+
+        .sidebar-card .icon-overlay {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background-color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #E1306C;
+            font-size: 16px;
+        }
+
+        /* También te puede interesar */
+        .tambien-interesar {
+            background-color: var(--infobae-orange, #F68E1E);
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 8px;
+        }
+
+        .tambien-interesar h2 {
+            color: white;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .tambien-interesar-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .tambien-card img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .tambien-card h4 {
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        /* Mas Noticias */
+        .mas-noticias h2 {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .mas-noticias-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .mas-noticias-grid .article-mini img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .mas-noticias-grid .article-mini h4 {
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Main Navigation Bar -->
+    <header class="top-header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="logo">infobae</div>
+            </div>
+            <nav class="main-nav">
+                <a href="#">Argentina</a>
+                <a href="#">Mundo</a>
+                <a href="#">Últimas Noticias</a>
+                <a href="resumen.html">Resumen del día</a>
+            </nav>
+            <div class="header-right">
+                <span class="date">11 Jun, 2026</span>
+                <span class="user-icon"><i class="fa-regular fa-user"></i></span>
+                <span class="undo-icon"><a href="index.html" style="color: inherit;"><i
+                            class="fa-solid fa-arrow-rotate-left"></i></a></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Grid (12 Columns) -->
+    <div class="main-grid">
+        <!-- Left Column: Main Content (8 Columns) -->
+        <main class="main-content">
+            <article class="article-detail">
+                <!-- Meta Info -->
+                <div class="meta">
+                    <div class="meta-date">9 Jun, 2026</div>
+                    <div class="meta-time">
+                        Tiempo estimado de lectura:<br>
+                        <span>05:00mins</span>
+                    </div>
+                </div>
+
+                <!-- Title & Subtitle -->
+                <h1>Polémica por un megaproyecto minero que importará una ciudad para 5.000 trabajadores directamente de
+                    China</h1>
+                <div class="subtitle">
+                    El desarrollo de una infraestructura inédita para un proyecto presentado al RIGI que tiene lugar en
+                    la provincia de San Juan enfrenta a empresarios nacionales y a los promotores de inversiones
+                    extranjeras por el impacto sobre el trabajo y la cadena de valor local
+                </div>
+
+                <!-- Main Image 1 -->
+                <div class="main-img-container">
+                    <img src="tpinfobae/fotoproyectominero.png" alt="Proyecto Minero">
+                    <div class="caption">
+                        Representantes de la industria local afirman que la importación generará solo el 12% del empleo
+                        potencial respecto a una producción nacional
+                    </div>
+                </div>
+
+                <!-- Text Paragraphs -->
+                <p>La adjudicación del campamento Batidero para un megaproyecto de cobre en San Juan desató una
+                    controversia en la industria argentina. El consorcio liderado por PowerChina, junto a Beijing
+                    Chengdong y la firma santafesina RAFA S.A., obtuvo el contrato para importar, desde China, una
+                    ciudad modular destinada a albergar a miles de trabajadores mineros. Esta decisión provocó un fuerte
+                    rechazo en sectores industriales y empresariales locales, que advierten sobre la pérdida de empleo y
+                    la relegación de proveedores nacionales en uno de los proyectos de inversión más grandes del país.
+                </p>
+
+                <p>La obra prevé la instalación inicial de 2.500 camas en el complejo habitacional Batidero, pero la
+                    dinámica de trabajo rotativo en la minería llevará la cifra a entre 3.500 y 5.000 personas. Con el
+                    avance del emprendimiento, la demanda podría escalar hasta 12.000 trabajadores, lo que requerirá
+                    ampliar el complejo a 6.000 plazas. El modelo de ciudad importada consiste en módulos prefabricados
+                    con estructura de acero, que se ensamblan y apilan en la montaña, listos para su uso, equipados con
+                    mobiliario y electrodomésticos.</p>
+
+                <p>Las especificaciones técnicas de los módulos, fabricados por Beijing Chengdong, muestran "casas
+                    contenedor" móviles y resistentes, diseñadas para soportar condiciones extremas de la cordillera
+                    sanjuanina. El consorcio asiático cotizó la obra en 52 millones de dólares, desplazando a la empresa
+                    nacional Modular Homes que ofertó 70 millones. Esta diferencia de 18 millones representa solo el
+                    0,01% de los 18.000 millones de dólares que implica el desarrollo completo del proyecto Vicuña.</p>
+
+                <!-- Video Placeholder -->
+                <div class="video-container">
+                    <img src="tpinfobae/noticia1foto1.png" alt="Video">
+                    <div class="play-btn"><i class="fa-solid fa-play"></i></div>
+                    <div class="video-caption">¿LOS INSUMOS? TODOS CHINOS</div>
+                </div>
+
+                <!-- More Paragraphs -->
+                <p>El presidente de la Cámara Argentina de la Construcción Modular, Juan Pablo Rudoni, destacó que la
+                    decisión impacta de manera directa sobre la cadena de valor local. Según sus cálculos, fabricar los
+                    módulos en Argentina cuesta 1.300 dólares por metro cuadrado, mientras que en China el costo ronda
+                    los 500 dólares, más 200 de flete internacional. Sin embargo, Rudoni remarcó que el ahorro en la
+                    adjudicación es mínimo dentro de la inversión total y que la producción local podría haber generado
+                    al menos 400 empleos directos, frente a los 50 que requiere la logística y montaje de los módulos
+                    importados.</p>
+
+                <p>El proyecto Vicuña, impulsado por Lundin Mining y BHP, se presenta como el emprendimiento minero más
+                    relevante de la historia argentina, con una inversión estimada de 18.000 millones de dólares hasta
+                    2040. La primera etapa demanda 7.000 millones para la construcción y puesta en marcha de Josemaría y
+                    contempla la expansión posterior hacia el depósito Filo del Sol. El objetivo es convertir a
+                    Argentina en uno de los principales exportadores de cobre, con 400.000 toneladas anuales durante un
+                    cuarto de siglo.</p>
+
+                <p>Uno de los argumentos más repetidos desde el sector empresario es la falta de igualdad de condiciones
+                    para competir con los proveedores extranjeros. Rudoni subrayó que la empresa china, además de operar
+                    con capital estatal y subsidios en origen, accedió a exenciones impositivas a través de la Ley de
+                    Inversiones Mineras (Ley 24.196, de 1993). Estas exenciones, según el dirigente, representan una
+                    ventaja decisiva: “Si la empresa argentina hubiera tenido el mismo beneficio de exención de
+                    impuestos, habría presentado una oferta incluso más económica”, señaló. El beneficio impositivo se
+                    traduce en una reducción de hasta el 30% en los costos finales, lo que distorsiona la competencia y
+                    deja a la industria nacional en desventaja.</p>
+
+                <p>La industria local sostiene que la construcción modular en Argentina cuenta con capacidad instalada
+                    suficiente para abastecer grandes proyectos de minería y petróleo. Hay más de cien empresas
+                    especializadas en el rubro, con una alta proporción de insumos nacionales, principalmente acero y
+                    paneles de cerramiento fabricados en el país. Rudoni recordó que Ecosana, empresa que preside,
+                    construyó recientemente campamentos para 1.600 personas en el sector energético y que la industria
+                    argentina logró montar once hospitales modulares en cuarenta días durante la pandemia. Estos
+                    antecedentes, según la Cámara, desmienten el argumento de falta de capacidad local.</p>
+
+                <!-- Main Image 2 -->
+                <div class="main-img-container">
+                    <img src="tpinfobae/noticia1foto2.png" alt="Vista aerea">
+                    <div class="caption">
+                        Vista aérea de nuevos campamentos mineros modulares con techos azules y contenedores
+                    </div>
+                </div>
+
+                <p>El impacto sobre el empleo y la cadena de proveedores es uno de los puntos más sensibles del
+                    conflicto. Al importar los módulos, la mayor parte del valor agregado y la generación de puestos de
+                    trabajo queda fuera del país. Rudoni estimó que, mientras la producción local de los módulos habría
+                    demandado más de 400 empleos directos, la importación solo requiere unas 50 personas para el montaje
+                    y la logística en San Juan. Además, la red de proveedores nacionales, que podría haber involucrado a
+                    unas cincuenta empresas, queda relegada a un papel marginal.</p>
+            </article>
+
+            <!-- También Te Puede Interesar -->
+            <div class="tambien-interesar">
+                <h2>TAMBIÉN TE PUEDE INTERESAR</h2>
+                <div class="tambien-interesar-grid">
+                    <div class="tambien-card">
+                        <img src="tpinfobae/fotomenem.png" alt="Noticia 1">
+                        <h4>Hallaron muerto a un amigo de Martín Menem: la hipótesis de la viuda negra</h4>
+                    </div>
+                    <div class="tambien-card">
+                        <img src="tpinfobae/fotofutbol.png" alt="Noticia 2">
+                        <h4>Un prestigioso diario eligió los 10 mejores partidos en la historia de los Mundiales: los 3
+                            de Argentina</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mas Noticias Grid -->
+            <div class="mas-noticias">
+                <h2>MÁS NOTICIAS</h2>
+                <div class="mas-noticias-grid">
+                    <article class="article-mini">
+                        <img src="tpinfobae/fotoproyectominero.png" alt="News 1">
+                        <h4>Polémica por un megaproyecto minero que importará una ciudad para 5.000 trabajadores
+                            directamente de China</h4>
+                    </article>
+                    <article class="article-mini">
+                        <img src="tpinfobae/fotomenem.png" alt="News 2">
+                        <h4>Hallaron muerto a un amigo de Martín Menem: la hipótesis de la viuda negra</h4>
+                    </article>
+                    <article class="article-mini">
+                        <img src="tpinfobae/fotofutbol.png" alt="News 3">
+                        <h4>Un prestigioso diario eligió los 10 mejores partidos en la historia de los Mundiales: los 3
+                            de Argentina</h4>
+                    </article>
+                    <article class="article-mini">
+                        <img src="tpinfobae/fotoindio.png" alt="News 4">
+                        <h4>La autopsia del Indio Solari determinó que murió de un ACV hemorrágico</h4>
+                    </article>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar (3 Columns) -->
+        <aside class="sidebar">
+            <!-- Lectura Rápida -->
+            <div class="sidebar-lectura-rapida">
+                <h3>Lectura rápida</h3>
+                <label class="switch">
+                    <input type="checkbox" id="lectura-rapida-toggle"
+                        onclick="window.location.href='detalle-resumido.html'">
+                    <span class="slider"></span>
+                </label>
+                <div class="meta-time" style="text-align: center; width: 100%;">
+                    Tiempo estimado de lectura:<br>
+                    <span>01:00mins</span>
+                </div>
+            </div>
+
+            <!-- Resumen del día en 3 minutos -->
+            <h2>RESUMEN DEL DÍA<br>EN 3 MINUTOS</h2>
+            <p class="subtitle-resumen">Esto pasó desde que te fuiste</p>
+
+            <!-- Cards -->
+            <div class="sidebar-card">
+                <img src="historia/Instagram post - 11.png" alt="Historia 1">
+                <div class="icon-overlay"><i class="fa-brands fa-instagram"></i></div>
+            </div>
+            <div class="sidebar-card">
+                <img src="historia/Instagram post - 9.png" alt="Historia 2">
+                <div class="icon-overlay"><i class="fa-brands fa-instagram"></i></div>
+            </div>
+            <div class="sidebar-card">
+                <img src="historia/story digital.png" alt="Historia 3">
+                <div class="icon-overlay"><i class="fa-brands fa-instagram"></i></div>
+            </div>
+            <div class="sidebar-card">
+                <img src="historia/lospaross.png" alt="Historia 4">
+                <div class="icon-overlay"><i class="fa-brands fa-instagram"></i></div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- SITE FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-logo">infobae</div>
+            <div class="social-icons">
+                <a href="#" class="social-icon telegram"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#" class="social-icon linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="social-icon facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="social-icon x-twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" class="social-icon instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-icon youtube"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

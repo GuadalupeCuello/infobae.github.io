@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infobae - Mobile Mockup Extendido</title>
+    <style>
+        /* --- VARIABLES Y RESET --- */
+        :root {
+            --primary-orange: #ff7300;
+            --hero-bg: #1e1b29;
+            --hero-card: #ffb15c;
+            --text-dark: #000000;
+            --text-gray: #4b5563;
+            --bg-light: #ffffff;
+            --border-color: #222222;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #e5e5e5;
+        }
+
+        .mobile-wrapper {
+            max-width: 414px;
+            margin: 0 auto;
+            background-color: var(--bg-light);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            min-height: 100vh;
+        }
+
+        /* --- HEADER PRINCIPAL --- */
+        .main-header {
+            background-color: var(--primary-orange);
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .left-icons,
+        .right-icons {
+            display: flex;
+            gap: 15px;
+            font-size: 20px;
+            align-items: center;
+        }
+
+        .left-icons span.search-icon {
+            font-size: 18px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        /* --- HERO: RESUMEN DEL DÍA --- */
+        .hero-section {
+            background-color: var(--hero-bg);
+            padding: 25px 20px;
+        }
+
+        .hero-card {
+            background-color: var(--hero-card);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .hero-carousel-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            gap: 20px;
+        }
+
+        .hero-carousel-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hero-carousel-item {
+            flex: 0 0 100%;
+            scroll-snap-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-card h2 {
+            font-size: 16px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            color: #000;
+        }
+
+        .hero-card img {
+            width: 100%;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+
+        .hero-card h3 {
+            font-size: 17px;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            font-weight: 800;
+            text-align: left;
+            color: #000;
+        }
+
+        .hero-card p {
+            font-size: 13px;
+            line-height: 1.4;
+            color: #222;
+            text-align: left;
+        }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 20px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            background-color: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+        }
+
+        .dot.active {
+            background-color: #ffffff;
+        }
+
+        /* --- STORIES SECTION (3 MINUTOS) --- */
+        .stories-section {
+            padding: 25px 20px;
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 18px;
+            font-weight: 900;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .story-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 9/16;
+            margin-bottom: 20px;
+            background-color: #1a1a24;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .story-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+
+        .story-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 15px;
+            background: linear-gradient(to top, rgba(11, 17, 38, 1) 0%, rgba(11, 17, 38, 0) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .story-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            border: 2px solid white;
+        }
+
+        .story-overlay p {
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .story-date {
+            font-size: 13px;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .stories-grid .story-card {
+            margin-bottom: 0;
+        }
+
+        /* --- SUB NAVEGACIÓN NARANJA --- */
+        .sub-nav {
+            background-color: var(--primary-orange);
+            display: flex;
+            padding: 12px 20px;
+            gap: 25px;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .sub-nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        /* --- FEED DE NOTICIAS --- */
+        .news-feed {
+            padding: 0 20px;
+            background-color: white;
+        }
+
+        .news-item {
+            padding: 20px 0;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .news-item:last-child {
+            border-bottom: none;
+        }
+
+        .news-item h2 {
+            font-size: 21px;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+        }
+
+        .news-item p.description {
+            font-size: 14px;
+            color: var(--text-gray);
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+
+        .news-item p.author {
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .news-item img {
+            width: 100%;
+            border-radius: 2px;
+            object-fit: cover;
+        }
+
+        /* Grilla de 2 columnas para noticias chicas */
+        .news-grid-2col {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 5px;
+        }
+
+        .news-grid-2col::-webkit-scrollbar {
+            display: none;
+            /* Oculta la barra de desplazamiento en Chrome/Safari */
+        }
+
+        .news-grid-2col {
+            scrollbar-width: none;
+            /* Oculta la barra de desplazamiento en Firefox */
+        }
+
+        .news-grid-2col .grid-item {
+            display: flex;
+            flex-direction: column;
+            flex: 0 0 85%;
+            scroll-snap-align: start;
+        }
+
+        .news-grid-2col img {
+            height: 120px;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .news-grid-2col h3 {
+            font-size: 13px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--text-dark);
+        }
+
+        /* --- FOOTER --- */
+        .main-footer {
+            background-color: var(--primary-orange);
+            padding: 30px 20px;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .footer-logo {
+            color: white;
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+        }
+
+        .social-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* Colores específicos de redes para el mockup */
+        .bg-telegram {
+            background-color: #2AABEE;
+        }
+
+        .bg-linkedin {
+            background-color: #0077b5;
+        }
+
+        .bg-facebook {
+            background-color: #3b5998;
+        }
+
+        .bg-x {
+            background-color: #000000;
+        }
+
+        .bg-instagram {
+            background: linear-gradient(45deg, #f09433 0%, #dc2743 50%, #bc1888 100%);
+        }
+
+        .bg-youtube {
+            background-color: #FF0000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="mobile-wrapper">
+
+        <!-- HEADER -->
+        <header class="main-header">
+            <div class="left-icons">
+                <span>☰</span>
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="logo">infobae</div>
+            <div class="right-icons">
+                <span>👤</span>
+                <span>↩️</span>
+            </div>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section class="hero-section">
+            <div class="hero-card">
+                <h2>RESUMEN DEL DIA</h2>
+                <div class="hero-carousel-container" id="heroCarousel">
+                    <!-- Slide 1 -->
+                    <div class="hero-carousel-item">
+                        <a href="resumen-mobile.html" style="text-decoration: none; color: inherit; display: block;">
+                            <img src="tpinfobae/fotoindio.png" alt="Indio Solari">
+                            <h3>La autopsia del Indio Solari determinó que murió de un ACV hemorrágico</h3>
+                            <p>Pasadas las 18 terminó la autopsia que le realizaron al Indio Solari en la morgue de
+                                Ituzaingó. Según
+                                pudo saber Infobae, el resultado preliminar arrojó que el músico murió de un ACV
+                                hemorrágico.
+                                Además, el estudio confirmó que el fallecimiento ocurrió en la madrugada de este
+                                viernes.
+                            </p>
+                        </a>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="hero-carousel-item">
+                        <a href="resumen-mobile.html" style="text-decoration: none; color: inherit; display: block;">
+                            <img src="tpinfobae/fotoproyectominero.png" alt="Megaproyecto minero">
+                            <h3>Polémica por un megaproyecto minero que importará una ciudad para 5.000 trabajadores
+                                directamente de China</h3>
+                            <p>El desarrollo de una infraestructura inédita para un proyecto presentado al RIGI que
+                                tiene
+                                lugar en la provincia de San Juan enfrenta a empresarios nacionales y a los promotores
+                                de
+                                inversiones extranjeras por el impacto sobre el trabajo y la cadena de valor local</p>
+                        </a>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="hero-carousel-item">
+                        <a href="resumen-mobile.html" style="text-decoration: none; color: inherit; display: block;">
+                            <img src="tpinfobae/fotomenem.png" alt="Martín Menem">
+                            <h3>Hallaron muerto a un amigo de Martín Menem: la hipótesis de la viuda negra</h3>
+                            <p>Las autoridades investigan las circunstancias del hecho tras el hallazgo del cuerpo en su
+                                domicilio. La principal hipótesis apunta a un caso de "viuda negra".</p>
+                        </a>
+                    </div>
+                </div>
+                <div class="dots" id="heroDots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- STORIES SECTION -->
+        <section class="stories-section">
+            <h2 class="section-title">RESUMEN DEL DIA EN 3 MINUTOS</h2>
+            <h3 class="section-subtitle">Esto paso desde que te fuiste</h3>
+
+            <!-- Historia Grande -->
+            <div class="story-card">
+                <img src="historia/1.png" alt="Cuti Romero">
+                <div class="story-overlay">
+                    <span class="story-icon">📸</span>
+                    <p>Cuti Romero: Su lesion y cuando vuelve</p>
+                </div>
+            </div>
+
+            <h3 class="section-subtitle">Por si queres ver de nuevo</h3>
+
+            <!-- Historias en 2 columnas -->
+            <div class="stories-grid">
+                <div>
+                    <span class="story-date">10 jun, 2026</span>
+                    <div class="story-card">
+                        <img src="historia/Instagram-post-11.png" alt="Mundial">
+                        <div class="story-overlay">
+                            <span class="story-icon">📸</span>
+                            <p>Mundial 2026: Grupo J</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <span class="story-date">9 jun, 2026</span>
+                    <div class="story-card">
+                        <img src="historia/Adorni.png" alt="Adorni">
+                        <div class="story-overlay">
+                            <span class="story-icon">📸</span>
+                            <p>Adorni y su situacion judicial</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BARRA DE CATEGORÍAS -->
+        <nav class="sub-nav">
+            <a href="#">RESUMEN DEL DIA</a>
+            <a href="#">ECONOMIA</a>
+            <a href="#">POLI...</a>
+        </nav>
+
+        <!-- FEED DE NOTICIAS -->
+        <main class="news-feed">
+
+            <!-- Noticia 1 -->
+            <article class="news-item">
+                <a href="detalle-mobile.html" style="text-decoration: none; color: inherit;">
+                    <h2>Polémica por un megaproyecto minero que importará una ciudad para 5.000 trabajadores
+                        directamente de
+                        China</h2>
+                    <p class="description">El desarrollo de una infraestructura inédita para un proyecto presentado al
+                        RIGI
+                        que tiene lugar en la provincia de San Juan enfrenta a empresarios nacionales y a los promotores
+                        de
+                        inversiones extranjeras por el impacto sobre el trabajo y la cadena de valor local</p>
+                    <img src="tpinfobae/fotoproyectominero.png" alt="Megaproyecto minero">
+                </a>
+            </article>
+
+            <!-- Noticia 2 -->
+            <article class="news-item">
+                <a href="detalle2-mobile.html" style="text-decoration: none; color: inherit;">
+                    <h2>Hallaron muerto a un amigo de Martín Menem: la hipótesis de la viuda negra</h2>
+                    <p class="author">Por Facundo Chaves</p>
+                    <img src="tpinfobae/fotomenem.png" alt="Martín Menem">
+                </a>
+            </article>
+
+            <!-- Noticia 3 -->
+            <article class="news-item">
+                <a href="detalle3-mobile.html" style="text-decoration: none; color: inherit;">
+                    <h2>Un prestigioso diario eligió los 10 mejores partidos en la historia de los Mundiales: los 3 de
+                        Argentina</h2>
+                    <img src="tpinfobae/fotofutbol.png" alt="Partido de fútbol">
+                </a>
+            </article>
+
+            <!-- Noticia 4 (Grid 2 columnas) -->
+            <article class="news-item">
+                <div class="news-grid-2col">
+                    <div class="grid-item">
+                        <img src="fotos/ZMLZX4DPNNC33KW4TGQF5XWYPY.avif" alt="FIFA">
+                        <h3>Conmoción en el fútbol mundial: UEFA anunció que sus selecciones nacionales no participarán
+                            de los torneos FIFA</h3>
+                    </div>
+                    <div class="grid-item">
+                        <img src="fotos/54PO6X2STJEOPEITBALMYPHUDI.avif" alt="Infantino">
+                        <h3>Gianni Infan... FIFA Forwa... desató una...</h3>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Noticia 5 -->
+            <article class="news-item">
+                <h2>Milei presentó las reformas para el Banco Central: "Ha sido una herramienta que posibilitó el robo
+                    de la alta política"</h2>
+                <p class="description">El Presidente acusó a la oposición de perpetuar una estafa contra las arcas del
+                    Estado: "Cristina Kirchner y Mercedes Marcó del Pont le robaron al Central 10 mil millones de
+                    dólares", afirmó</p>
+                <img src="fotos/WKP5PWJWN5GHTCCMUS63XWLZWU.avif" alt="Milei">
+            </article>
+
+            <!-- Noticia 6 -->
+            <article class="news-item">
+                <h2>Reforma del BCRA: cuáles son las 5 claves del proyecto que anunció Milei</h2>
+                <img src="fotos/Q5E4M47WBZDQPGGX7PJUVTSY6U.avif" alt="Edificio BCRA">
+            </article>
+
+            <!-- Noticia 7 -->
+            <article class="news-item">
+                <h2>Boca Juniors buscará sellar su boleto a octavos de la Copa Sudamericana ante O'Higgins en Chile</h2>
+                <img src="fotos/FPCQ6E5QMZGORAXLQE6QBQT4H4.avif" alt="Boca Juniors">
+            </article>
+
+            <!-- Noticia 8 (Grid 2 columnas) -->
+            <article class="news-item">
+                <div class="news-grid-2col">
+                    <div class="grid-item">
+                        <img src="fotos/DYCC5B23WFB4NHPMKHRREFBQM4.avif" alt="Economista">
+                        <h3>La drástica definición del economista que más escucha Milei</h3>
+                    </div>
+                    <div class="grid-item">
+                        <img src="fotos/DLQ2TLPPUJBWBEP627EOSKKYCM.avif" alt="Testigo">
+                        <h3>Un testigo... inmunidad... cambio de...</h3>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Noticia 9 -->
+            <article class="news-item">
+                <h2>La polémica propuesta de un periodista inglés para castigar a Enzo Fernández y Argentina por la
+                    bandera de Malvinas</h2>
+                <p class="description">Henry Winter pidió una sanción "sustancial" para la Selección luego de la
+                    investigación que abrió la FIFA sobre los hechos ocurridos durante el Mundial 2026</p>
+                <img src="fotos/BBGYZ2WTQNDCZOZDZRSDSTEB7A.avif" alt="Enzo Fernandez">
+            </article>
+
+            <!-- Noticia 10 -->
+            <article class="news-item">
+                <h2>"Bienvenida, Rosalía": las primeras horas de la cantante en Argentina, entre grupos de fans y la
+                    compañía de Loli Bahía</h2>
+                <img src="fotos/ID5D3FBGV5HX5N3AS4QWCKSCYY.avif" alt="Rosalia Fans">
+            </article>
+
+            <!-- Noticia 11 -->
+            <article class="news-item">
+                <h2>Colapinto reveló sus "hábitos" antes de subir a un coche de F1, habló sobre su "adicción" al mate y
+                    nombró cuáles son sus pilotos amigos</h2>
+                <img src="fotos/FI4ZOQCGWBCI3GBJUTH3T463DE.avif" alt="Colapinto">
+            </article>
+
+            <!-- Noticia 12 (Grid 2 columnas) -->
+            <article class="news-item" style="border-bottom: none;">
+                <div class="news-grid-2col">
+                    <div class="grid-item">
+                        <img src="fotos/MZVNPGT3IZH4JEGVHW43JPSMEI.avif" alt="Empleo">
+                        <h3>Una provincia lanzó un programa para darle trabajo a 10.000 personas sin empleo: cómo
+                            inscribirse</h3>
+                    </div>
+                    <div class="grid-item">
+                        <img src="fotos/5XUMTT6EZRFXBES6XLM2RV6TZ4.avif" alt="Clima">
+                        <h3>Cómo será... Super Niño... inundacion...</h3>
+                    </div>
+                </div>
+            </article>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="main-footer">
+            <div class="footer-logo">infobae</div>
+            <div class="social-icons">
+                <div class="social-circle bg-telegram"><img src="fotos/telegrama 1.svg" alt=""></div>
+                <div class="social-circle bg-linkedin"><img src="fotos/linkedin 1.svg" alt=""></div>
+                <div class="social-circle bg-facebook"><img src="fotos/facebook 1.svg" alt=""></div>
+                <div class="social-circle bg-x"><img src="fotos/gorjeo 1.svg" alt=""></div>
+                <div class="social-circle bg-instagram"><img src="fotos/instagram 1.svg" alt=""></div>
+                <div class="social-circle bg-youtube"><img src="fotos/youtube 2.svg" alt=""></div>
+            </div>
+        </footer>
+
+        <script>
+            // Lógica para los puntitos del carrusel del Hero
+            const heroCarousel = document.getElementById('heroCarousel');
+            const heroDots = document.querySelectorAll('#heroDots .dot');
+
+            if (heroCarousel && heroDots.length > 0) {
+                heroCarousel.addEventListener('scroll', () => {
+                    const scrollLeft = heroCarousel.scrollLeft;
+                    const itemWidth = heroCarousel.clientWidth;
+                    const activeIndex = Math.round(scrollLeft / itemWidth);
+
+                    heroDots.forEach((dot, index) => {
+                        if (index === activeIndex) {
+                            dot.classList.add('active');
+                        } else {
+                            dot.classList.remove('active');
+                        }
+                    });
+                });
+            }
+        </script>
+
+    </div>
+
+</body>
+
+</html>

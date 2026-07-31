@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infobae Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter for clean UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Main Navigation Bar -->
+    <header class="top-header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="logo">infobae</div>
+            </div>
+            <nav class="main-nav">
+                <a href="#">Argentina</a>
+                <a href="#">Mundo</a>
+                <a href="#">Últimas Noticias</a>
+                <a href="resumen.html">Resumen del día</a>
+            </nav>
+            <div class="header-right">
+                <span class="date">11 Jun, 2026</span>
+                <span class="user-icon"><i class="fa-regular fa-user"></i></span>
+                <span class="undo-icon"><i class="fa-solid fa-arrow-rotate-left"></i></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+
+        <!-- TOP SECTION: Resumen del Dia & Right Sidebar -->
+        <div class="top-section-grid">
+
+            <!-- Left Column: Banner + Nav -->
+            <div class="left-main-section">
+                <!-- Black background wrapper -->
+                <div class="banner-black-wrapper">
+                    <section class="resumen-banner">
+                        <div class="resumen-banner-content">
+                            <!-- RESUMEN DEL DÍA moved into carousel slides -->
+                            <div class="carousel-container" style="overflow: hidden; position: relative;">
+                                <div class="carousel-track" style="display: flex; transition: transform 0.5s ease;">
+                                    <!-- Slide 1 -->
+                                    <div class="featured-article carousel-slide"
+                                        style="min-width: 100%; background-color: #FDB363;">
+                                        <a href="resumen.html"
+                                            style="text-decoration: none; color: inherit; display: flex; height: 100%;">
+                                            <div class="featured-image">
+                                                <img src="tpinfobae/fotoindio.png" alt="Indio Solari">
+                                            </div>
+                                            <div class="featured-text">
+                                                <h1>La autopsia del Indio Solari determinó que murió de un ACV
+                                                    hemorrágico</h1>
+                                                <p>Pasadas las 18 terminó la autopsia que le realizaron al Indio Solari
+                                                    en la morgue
+                                                    deltuzaingó. Según pudo saber Infobae, el resultado preliminar
+                                                    arrojó que el músico
+                                                    murió de un ACV hemorrágico. Además, el estudio confirmó que el
+                                                    fallecimiento ocurrió en
+                                                    la madrugada de este viernes.</p>
+                                            </div>
+                                        </a>
+                                    </div>
+
+                                    <!-- Slide 2 -->
+                                    <div class="featured-article carousel-slide"
+    style="min-width: 100%; background-color: #57B49C;">
+    <a href="resumen.html"
+        style="text-decoration: none; color: inherit; display: flex; height: 100%;">
+        <div class="featured-image">
+            <img src="fotos/WKP5PWJWN5GHTCCMUS63XWLZWU.avif" alt="Milei">
+        </div>
+        <div class="featured-text">
+            <h1>Milei presentó las reformas para el Banco Central</h1>
+            <p>El Presidente acusó a la oposición de perpetuar una estafa contra las
+                arcas del Estado. Presentó un proyecto integral para frenar la emisión
+                descontrolada y estabilizar la macroeconomía en el corto plazo.</p>
+        </div>
+    </a>
+</div>
+
+                                    <!-- Slide 3 -->
+                                    <div class="featured-article carousel-slide"
+                                        style="min-width: 100%; background-color: #FF8C53;">
+                                            <a href="resumen.html"
+                                            style="text-decoration: none; color: inherit; display: flex; height: 100%;">
+                                            <div class="featured-image">
+                                                <img src="tpinfobae/fotoproyectominero.png" alt="Megaproyecto minero">
+                                            </div>
+                                            <div class="featured-text">
+                                                <h1>Polémica por un megaproyecto minero en San Juan</h1>
+                                                <p>El desarrollo de una infraestructura inédita para un proyecto
+                                                    presentado al RIGI enfrenta a empresarios nacionales y a los
+                                                    promotores de inversiones extranjeras por el impacto sobre el
+                                                    trabajo.</p>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="carousel-dots">
+                                <span class="dot active" data-index="0"></span>
+                                <span class="dot" data-index="1"></span>
+                                <span class="dot" data-index="2"></span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- SECONDARY NAVBAR -->
+                <nav class="category-nav-bar">
+                    <ul>
+                        <li><a href="resumen.html" class="active">RESUMEN DEL DIA</a></li>
+                        <li><a href="#">ECONOMIA</a></li>
+                        <li><a href="#">POLITICA</a></li>
+                        <li><a href="#">DEPORTES</a></li>
+                        <li><a href="#">CULTURA</a></li>
+                        <li><a href="#">SOCIEDAD</a></li>
+                        <li><a href="#">CIENTIFICA</a></li>
+                        <li><a href="#">FARANDULA</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <!-- Right: 3 Minutos Sidebar -->
+            <aside class="sidebar-3-minutos">
+                <h3>RESUMEN DEL<br>DIA EN 3<br>MINUTOS</h3>
+                <h4>Esto paso desde que te fuiste</h4>
+                <div class="story-card vertical">
+                    <img src="fotos/Group-46.jpg" alt="Cuti Romero">
+                    <div class="story-overlay">
+                        <i class="fa-brands fa-instagram icon"></i>
+                        <span>Cuti Romero: Su lesion y cuando vuelve</span>
+                    </div>
+                </div>
+
+                <h4 class="mt-20">Por si queres ver de nuevo</h4>
+                <div class="story-card vertical">
+                    <span class="story-date">10 jun, 2026</span>
+                    <img src="fotos/Group-45.jpg" alt="Mundial 2026">
+                    <div class="story-overlay">
+                        <i class="fa-brands fa-instagram icon"></i>
+                        <span>Mundial 2026: Grupo J</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- MAIN CONTENT GRID (2 columns: Main News vs Sidebar) -->
+        <div class="main-content-grid">
+
+            <!-- LEFT COLUMN (Main News Feed) -->
+            <main class="main-news-feed">
+
+                <!-- Row 1: Minero vs Menem/Mundiales -->
+                <div class="news-row two-cols border-bottom">
+                    <!-- Col 1: Megaproyecto -->
+                    <article class="article-col large-article">
+                        <a href="detalle.html">
+                            <h2>Polémica por un megaproyecto minero que importará una ciudad para 5.000 trabajadores
+                                directamente de China</h2>
+                            <p>El desarrollo de una infraestructura inédita para un proyecto presentado al RIGI que
+                                tiene
+                                lugar en la provincia de San Juan enfrenta a empresarios nacionales y a los promotores
+                                de
+                                inversiones extranjeras por el impacto sobre el trabajo y la cadena de valor local</p>
+                            <img src="tpinfobae/fotoproyectominero.png" alt="Megaproyecto minero">
+                        </a>
+                    </article>
+
+                    <!-- Col 2: Menem / Mundiales -->
+                    <div class="article-col stack">
+                        <article class="article-small border-bottom">
+                            <a href="detalle2.html">
+                                <h3>Hallaron muerto a un amigo de Martín Menem: la hipótesis de la viuda negra</h3>
+                                <span class="author">Por <strong>Facundo Chaves</strong></span>
+                                <img src="tpinfobae/fotomenem.png" alt="Martin Menem amigo">
+                            </a>
+                        </article>
+
+                        <article class="article-small mt-20">
+                            <a href="detalle3.html">
+                                <h3>Un prestigioso diario eligió los 10 mejores partidos en la historia de los
+                                    Mundiales: los 3 de Argentina</h3>
+                                <img src="tpinfobae/fotofutbol.png" alt="Mundiales Collage">
+                            </a>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Row 2: 4 Image Grid (Futbol) -->
+                <div class="news-row grid-4-cols border-bottom">
+                    <article class="article-mini">
+                        <img src="fotos/ZMLZX4DPNNC33KW4TGQF5XWYPY.avif" alt="UEFA">
+                        <h4>Conmoción en el fútbol mundial: UEFA anunció que sus selecciones nacionales no participarán
+                            de los torneos FIFA</h4>
+                    </article>
+                    <article class="article-mini">
+                        <img src="fotos/54PO6X2STJEOPEITBALMYPHUDI.avif" alt="Gianni Infantino">
+                        <h4>Gianni Infantino explicó cómo es el FIFA Forward Enterprise, el plan que desató una crisis
+                            en el fútbol mundial</h4>
+                    </article>
+                    <article class="article-mini">
+                        <img src="fotos/LQA3RXTUTVEW3BTOPGMETZYQ3Q.avif" alt="Concacaf">
+                        <h4>Crece la crisis en el fútbol mundial: Concacaf se unió a la postura de UEFA y rechazó el
+                            plan de FIFA</h4>
+                    </article>
+                    <article class="article-mini">
+                        <img src="fotos/6R2L7IWJYBDUXG4H3ORCGJXTQM.avif" alt="Selecciones">
+                        <h4>Cuáles son las selecciones que anunciaron su boicot a la FIFA tras el escándalo</h4>
+                    </article>
+                </div>
+
+                <!-- Row 3: Milei BCRA vs Claves/Boca -->
+                <div class="news-row two-cols border-bottom">
+                    <article class="article-col large-article">
+                        <h2>Milei presentó las reformas para el Banco Central: "Ha sido una herramienta que posibilitó
+                            el robo de la alta política"</h2>
+                        <p>El Presidente acusó a la oposición de perpetuar una estafa contra las arcas del Estado:
+                            "Cristina Kirchner y Mercedes Marcó del Pont le robaron al Central 10 mil millones de
+                            dólares", afirmó</p>
+                        <img src="fotos/WKP5PWJWN5GHTCCMUS63XWLZWU.avif" alt="Milei BCRA">
+                    </article>
+
+                    <div class="article-col stack">
+                        <article class="article-small border-bottom">
+                            <h3>Reforma del BCRA: cuáles son las 5 claves del proyecto que anunció Milei</h3>
+                            <img src="fotos/Q5E4M47WBZDQPGGX7PJUVTSY6U.avif" alt="BCRA">
+                        </article>
+
+                        <article class="article-small mt-20">
+                            <h3>Boca Juniors buscará sellar su boleto a octavos de la Copa Sudamericana ante O'Higgins
+                                en Chile</h3>
+                            <img src="fotos/FPCQ6E5QMZGORAXLQE6QBQT4H4.avif" alt="Boca">
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Row 4: 4 Image Grid (Economista, AFA, Lula, Separacion) -->
+                <div class="news-row grid-4-cols border-bottom">
+                    <article class="article-mini">
+                        <img src="fotos/DYCC5B23WFB4NHPMKHRREFBQM4.avif" alt="Economista">
+                        <h4>La drástica definición del economista que más escucha Milei</h4>
+                    </article>
+                    <article class="article-mini">
+                        <img src="fotos/DLQ2TLPPUJBWBEP627EOSKKYCM.avif" alt="AFA">
+                        <h4>Un testigo en la causa AFA negocia inmunidad con la Justicia de EEUU a cambio de revelar
+                            información clave</h4>
+                    </article>
+                    <article class="article-mini">
+                        <img src="fotos/3NQ7A4Y4GBHRXPATE3Y6ZM3GPI.avif" alt="Lula">
+                        <h4>Lula da Silva volvió a escalar la tensión bilateral con Milei: "Ustedes vieron la payasada
+                            que vino a hacer"</h4>
+                    </article>
+                    <article class="article-mini">
+                        <img src="fotos/3VIXQHDOEJHOXE7RR6N45VLPGM.avif" alt="Separacion">
+                        <h4>Las fotos de su separación: despeinado, pálido y...</h4>
+                    </article>
+                </div>
+
+                <!-- Row 5: Enzo Fernandez vs Rosalia/Colapinto -->
+                <div class="news-row two-cols border-bottom">
+                    <article class="article-col large-article">
+                        <h2>La polémica propuesta de un periodista inglés para castigar a Enzo Fernández y Argentina por
+                            la bandera de Malvinas</h2>
+                        <p>Henry Winter pidió una sanción "sustancial" para la Selección luego de la investigación que
+                            abrió la FIFA sobre los hechos ocurridos durante el Mundial 2026</p>
+                        <img src="fotos/BBGYZ2WTQNDCZOZDZRSDSTEB7A.avif" alt="Enzo Fernandez">
+                    </article>
+
+                    <div class="article-col stack">
+                        <article class="article-small border-bottom">
+                            <h3>"Bienvenida, Rosalía": las primeras horas de la cantante en Argentina, entre grupos de
+                                fans y la compañía de Loli Bahía</h3>
+                            <img src="fotos/ID5D3FBGV5HX5N3AS4QWCKSCYY.avif" alt="Rosalia">
+                        </article>
+
+                        <article class="article-small mt-20">
+                            <h3>Colapinto reveló sus "hábitos" antes de subir a un coche de F1, habló sobre su
+                                "adicción" al mate y nombró cuáles son sus pilotos amigos</h3>
+                            <img src="fotos/FI4ZOQCGWBCI3GBJUTH3T463DE.avif" alt="Colapinto">
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Row 6: 4 Image Grid Bottom -->
+                <div class="news-row grid-4-cols">
+                    <article class="article-mini">
+                        <img src="fotos/MZVNPGT3IZH4JEGVHW43JPSMEI.avif" alt="Programa empleo">
+                        <h4>Una provincia lanzó un programa para darle trabajo a 10.000 personas sin empleo: cómo
+                            inscribirse</h4>
+                    </article>
+                    <article class="article-mini">
+                        <img src="fotos/5XUMTT6EZRFXBES6XLM2RV6TZ4.avif" alt="Super Niño">
+                        <h4>Cómo será la llegada del fenómeno Super Niño con alerta por lluvias e inundaciones</h4>
+                    </article>
+                    <article class="article-mini">
+                        <img src="fotos/7JK225DPUND2TBJN4TM42MQO7M.avif" alt="Moho">
+                        <h4>Cómo limpiar el moho de la pared y evitar que vuelva a aparecer, paso a paso</h4>
+                    </article>
+                    <article class="article-mini">
+                        <img src="fotos/57SR4QRZO5C3JF6ZZ2X7NTAT44.avif" alt="Princesita">
+                        <h4>Los emotivos posteos de la Princesita por su cumpleaños</h4>
+                    </article>
+                </div>
+
+            </main>
+
+            <!-- RIGHT SIDEBAR CONTINUATION -->
+            <aside class="right-sidebar">
+                <div class="story-card vertical">
+                    <span class="story-date">9 jun, 2026</span>
+                    <img src="fotos/2QILFPFGPZGINAB252BCVLUJ34.avif" alt="Adorni">
+                    <div class="story-overlay">
+                        <i class="fa-brands fa-instagram icon"></i>
+                        <span>Adorni y su situacion judicial</span>
+                    </div>
+                </div>
+
+                <div class="story-card vertical mt-20">
+                    <span class="story-date">8 jun, 2026</span>
+                    <img src="fotos/FPCQ6E5QMZGORAXLQE6QBQT4H4.avif" alt="Servicios Minimos">
+                    <div class="story-overlay">
+                        <i class="fa-brands fa-instagram icon"></i>
+                        <span>Servicios minimos en la ciudad de BS AS</span>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <!-- SITE FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-logo">infobae</div>
+            <div class="social-icons">
+                <a href="#" class="social-icon telegram"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#" class="social-icon linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="social-icon facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="social-icon x-twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" class="social-icon instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-icon youtube"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const track = document.querySelector('.carousel-track');
+            const dots = document.querySelectorAll('.carousel-dots .dot');
+            let currentIndex = 0;
+            let autoPlayInterval;
+
+            function goToSlide(index) {
+                if (!track) return;
+                currentIndex = index;
+                const offset = -100 * currentIndex;
+                track.style.transform = `translateX(${offset}%)`;
+
+                dots.forEach(dot => dot.classList.remove('active'));
+                dots[currentIndex].classList.add('active');
+            }
+
+            function nextSlide() {
+                let nextIndex = (currentIndex + 1) % dots.length;
+                goToSlide(nextIndex);
+            }
+
+            // Click events for dots
+            dots.forEach(dot => {
+                dot.addEventListener('click', (e) => {
+                    const index = parseInt(e.target.getAttribute('data-index'));
+                    goToSlide(index);
+                    resetAutoPlay(); // Reset timer if user clicks
+                });
+            });
+
+            function startAutoPlay() {
+                autoPlayInterval = setInterval(nextSlide, 5000);
+            }
+
+            function resetAutoPlay() {
+                clearInterval(autoPlayInterval);
+                startAutoPlay();
+            }
+
+            startAutoPlay();
+        });
+    </script>
+</body>
+
+</html>

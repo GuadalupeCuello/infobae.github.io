@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle - Infobae Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Force Mobile Layout */
+        body {
+            background-color: #222;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 480px !important;
+            margin: 0 auto !important;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+            background-color: white;
+            overflow-x: hidden;
+        }
+
+        .main-grid {
+            display: flex !important;
+            flex-direction: column !important;
+        }
+
+        .main-content {
+            border-right: none !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            padding: 15px !important;
+        }
+
+        .sidebar {
+            display: none !important;
+        }
+
+        /* Hide the default sidebar on mobile detail */
+        .footer {
+            display: flex !important;
+            flex-direction: column !important;
+            text-align: center !important;
+            padding: 20px !important;
+        }
+
+        .footer-social {
+            position: static !important;
+            margin-top: 20px !important;
+            justify-content: center !important;
+        }
+
+        .category-nav {
+            display: none !important;
+        }
+
+        /* Detail screenshot doesn't show it */
+        .article-detail h1 {
+            font-size: 28px !important;
+        }
+
+        .horizontal-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding-bottom: 10px;
+            scroll-snap-type: x mandatory;
+        }
+
+        .horizontal-scroll>div,
+        .horizontal-scroll>a {
+            flex: 0 0 85%;
+            scroll-snap-align: start;
+        }
+
+        .mas-noticias .horizontal-scroll>div,
+        .mas-noticias .horizontal-scroll>a {
+            flex: 0 0 45%;
+        }
+
+        .tambien-interesar {
+            padding: 15px !important;
+            margin: 15px -15px !important;
+            border-radius: 0 !important;
+        }
+
+        /* Specific styles for detalle.html */
+        .article-detail {
+            padding-right: 0px;
+            transition: all 0.3s ease;
+        }
+
+        .main-content.summarized-mode {
+            background-color: #000c2d;
+            color: white;
+            border-right: none;
+        }
+
+        .main-content.summarized-mode p {
+            color: white;
+        }
+
+        .main-content.summarized-mode .subtitle {
+            color: #ddd;
+        }
+
+        .main-content.summarized-mode .meta {
+            color: #ccc;
+        }
+
+        .article-detail .meta {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: flex-start;
+            gap: 20px;
+        }
+
+        .article-detail .meta span {
+            font-weight: bold;
+        }
+
+        .article-detail h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+            line-height: 1.1;
+        }
+
+        .article-detail .subtitle {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .article-detail .main-img-container {
+            margin-bottom: 20px;
+        }
+
+        .article-detail .main-img-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .article-detail .caption {
+            font-size: 12px;
+            color: #777;
+            margin-top: 5px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .main-content.summarized-mode .caption {
+            color: #bbb;
+            border-bottom: 1px solid #444;
+        }
+
+        .article-detail p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #222;
+        }
+
+        .article-detail .video-container {
+            margin: 30px 0;
+            background-color: #000;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .article-detail .video-container img {
+            opacity: 0.7;
+        }
+
+        .article-detail .video-container .play-btn {
+            position: absolute;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 15px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Sidebar specific adjustments */
+        .sidebar-lectura-rapida {
+            background-color: transparent;
+            color: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar-lectura-rapida h3 {
+            font-size: 18px;
+            text-transform: none;
+            margin-bottom: 15px;
+        }
+
+        /* Toggle Switch CSS */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+            margin-bottom: 15px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: white;
+            border: 2px solid #001f5c;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 2px;
+            bottom: 2px;
+            background-color: #001f5c;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: #001f5c;
+            border-color: white;
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
+            background-color: white;
+        }
+
+        .sidebar-lectura-rapida .time {
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            display: block;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="top-header-left">
+                <span class="logo">infobae</span>
+                <a href="#">Argentina</a>
+                <a href="#">Mundo</a>
+                <a href="#">Últimas Noticias</a>
+                <a href="resumen.html">Resumen del día</a>
+            </div>
+            <div class="top-header-right">
+                <span>11 Jun, 2026</span>
+                <span style="font-size: 18px; margin-left: 10px;">👤</span>
+                <a href="index-mobile.html"
+                    style="color: white; text-decoration: none; font-size: 24px; margin-left: 10px; line-height: 1;"
+                    title="Volver">↩️</a>
+            </div>
+        </header>
+
+        <!-- Mobile Lectura Rapida -->
+        <div class="sidebar-lectura-rapida" style="background-color: #f58220; border-bottom: none; padding: 20px 15px;">
+            <h3 style="font-weight: bold; margin-bottom: 5px;">Lectura rapida</h3>
+            <label class="switch" style="margin-bottom: 5px;">
+                <input type="checkbox" id="lectura-rapida-toggle-mobile">
+                <span class="slider"></span>
+            </label>
+            <div style="text-align: left; color: white; font-size: 14px; margin-top: 5px;">9 Jun, 2026</div>
+            <div style="text-align: center; color: white; font-weight: bold; font-size: 16px; margin-top: 10px;">
+                Tiempo estimado de lectura:<br>03:00mins
+            </div>
+        </div>
+
+        <!-- Category Nav -->
+        <nav class="category-nav">
+            <ul>
+                <li><a href="resumen.html">RESUMEN DEL DIA</a></li>
+                <li><a href="#">ECONOMIA</a></li>
+                <li><a href="#">POLITICA</a></li>
+                <li><a href="#">DEPORTES</a></li>
+                <li><a href="#">CULTURA</a></li>
+                <li><a href="#">SOCIEDAD</a></li>
+                <li><a href="#">CIENTIFICA</a></li>
+                <li><a href="#">FARANDULA</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            <!-- Left Content (Detail) -->
+            <main class="main-content">
+                <article class="article-detail">
+                    <div id="content-full">
+                        <div class="meta">
+                            <span>9 Jun, 2026</span>
+                            <span>Tiempo estimado de lectura: 05:30mins</span>
+                        </div>
+
+                        <h1>Un prestigioso diario eligió los 10 mejores partidos en la historia de los Mundiales: los 3
+                            de Argentina en el ranking</h1>
+                        <div class="subtitle" style="font-weight: normal; font-size: 18px; margin-bottom: 20px;">
+                            La publicación incluyó encuentros emblemáticos del torneo y destacó tres actuaciones
+                            inolvidables del conjunto albiceleste entre los hitos más recordados del certamen
+                        </div>
+
+                        <div class="main-img-container">
+                            <img src="tpinfobae/fotofutbol.png" alt="Mundiales" style="width: 100%; display: block;">
+                        </div>
+                        <div class="caption">The New York Times elaboró un ranking con los mejores partidos en la
+                            historia de los mundiales</div>
+
+                        <p>A lo largo de casi un siglo y más de 1.000 partidos, la Copa del Mundo ha dejado momentos que
+                            marcaron la historia del fútbol y transformaron la percepción global de este deporte. Los
+                            partidos más memorables de los mundiales han influido no solo en el resultado de los
+                            torneos, sino en la evolución táctica, social y emocional del juego. De acuerdo con un
+                            análisis publicado por The New York Times, una selección de expertos eligió los diez
+                            encuentros más trascendentes, priorizando el impacto y la huella que dejaron en la cultura
+                            futbolística internacional.</p>
+                        <p>La lista no incluye solo finales o partidos decisivos, sino también aquellos que se
+                            convirtieron en leyendas por su significado social, sus consecuencias deportivas o el nivel
+                            de dramatismo exhibido. "Claro que muchos partidos célebres, conocidos e icónicos no han
+                            entrado en la lista. Por ejemplo, el triunfo de Italia sobre Checoslovaquia en la final de
+                            1934, que consolidó el régimen del dictador fascista Benito Mussolini. La única victoria de
+                            Inglaterra en la Copa del Mundo de 1966, cuando derrotó a Alemania Occidental en el partido
+                            decisivo. Y la cuarta victoria de Italia en 2006, cuando a pesar del escándalo del
+                            Calciopoli que sacudió su fútbol nacional, vencieron a Francia en la final de Berlín. Así
+                            son las cosas en este tipo de análisis", explicaron.</p>
+
+                        <h3 style="margin-top:20px;margin-bottom:10px;">1. Brasil 4-1 Italia (Final, Mundial 1970)</h3>
+
+                        <div class="main-img-container" style="margin-top: 20px;">
+                            <img src="tpinfobae/noticia3foto1.png" alt="Brasil Italia 1970">
+                            <div class="caption">El jogo bonito de Brasil primó en la final de 1970 (Mandatory Credit:
+                                Action Images / Sporting Pictures)</div>
+                        </div>
+
+                        <p>La final de México 1970 consagró a una de las selecciones más admiradas de todos los tiempos.
+                            Brasil, liderado por Pelé, desplegó un fútbol ofensivo y de precisión técnica inigualable
+                            ante una sólida Italia. El partido, jugado en el estadio Azteca ante más de 100.000
+                            personas, selló el tricampeonato brasileño y marcó el retiro de Pelé de los mundiales.</p>
+                        <p>Dicho medio detalla que ese encuentro se recuerda por la calidad colectiva de Brasil, que
+                            construyó uno de los goles más famosos de la historia a partir de una sucesión de toques
+                            culminados por Carlos Alberto Torres. La victoria por 4-1 simbolizó la supremacía del
+                            talento sudamericano y la consolidación del "jogo bonito" como estilo universal. Pelé, con
+                            apenas 29 años, se convirtió en el primer futbolista en ganar tres Copas del Mundo.</p>
+                        <p>El impacto de ese partido trascendió generaciones. La imagen de Pelé en hombros y la camiseta
+                            amarilla dieron la vuelta al mundo.</p>
+
+                        <h3 style="margin-top:20px;margin-bottom:10px;">2. Brasil 1-2 Uruguay (Ronda final, Mundial
+                            1950)</h3>
+
+                        <div class="main-img-container" style="margin-top: 20px;">
+                            <img src="tpinfobae/noticia3foto2.png" alt="Maracanazo 1950">
+                            <div class="caption">El Maracanazo, un hito en la historia del fútbol (Credit: Album /
+                                Archivo ABC / Grosby)</div>
+                        </div>
+
+                        <p>El "Maracanazo" permanece como uno de los momentos más impactantes en la historia del
+                            deporte. Brasil, anfitrión y claro favorito, necesitaba solo un empate para consagrarse
+                            campeón ante más de 170.000 espectadores en el Maracaná. Uruguay, dirigido por Obdulio
+                            Varela, revirtió el marcador y silenció a todo un país con el gol de Alcides Ghiggia a diez
+                            minutos del final.</p>
+                        <p>The New York Times subraya el efecto devastador de esa derrota, que generó una crisis
+                            nacional en Brasil y cambió la percepción de la victoria y el fracaso en el fútbol. El
+                            partido encarnó la imprevisibilidad del deporte y el poder de la resiliencia uruguaya. El
+                            silencio tras el pitazo final y las lágrimas de los hinchas locales permanecen como una de
+                            las imágenes más potentes del siglo XX.</p>
+                        <p>La victoria de Uruguay consolidó su leyenda como bicampeón y dejó una marca indeleble en la
+                            cultura brasileña. "El Maracanazo tiene nombre propio. El peor día en la historia del
+                            deporte brasileño", detalló el rotativo</p>
+
+                        <h3 style="margin-top:20px;margin-bottom:10px;">3. Argentina (4) 3-3 (2) Francia (Final, Mundial
+                            2022)</h3>
+
+                        <div class="main-img-container" style="margin-top: 20px;">
+                            <img src="tpinfobae/noticia3foto3.png" alt="Argentina Francia 2022">
+                            <div class="caption">La atajada del Dibu Martínez a Randal Kolo Muani, clave en la final de
+                                Qatar 2022 (REUTERS/Molly Darlington)</div>
+                        </div>
+
+                        <p>La final de Qatar 2022 es considerada la más emocionante de la era moderna. Argentina y
+                            Francia ofrecieron un espectáculo inolvidable, con cambios de marcador, goles de calidad y
+                            una definición por penales que consagró a Lionel Messi. El partido terminó 3-3 tras el
+                            tiempo suplementario, con un doblete de Kylian Mbappé y una actuación determinante de Messi.
+                        </p>
+                        <p>El título significó el tercer campeonato para Argentina y el primero para Messi, quien
+                            alcanzó la cima de su carrera en un duelo generacional con Mbappé. Los penales sellaron una
+                            narrativa de redención y consagración para el fútbol argentino.</p>
+                        <p>"Con su estatus como el mejor jugador del mundo asegurado, Messi levantó el trofeo en una
+                            carga que le habían impuesto: obligado a compartir su mayor triunfo con las fuerzas
+                            geopolíticas que habían traído la Copa del Mundo a Oriente Medio por primera vez",
+                            comentaron.</p>
+
+                        <h3 style="margin-top:20px;margin-bottom:10px;">4. Argentina 2-1 Inglaterra (Cuartos de final,
+                            Mundial 1986)</h3>
+
+                        <div class="main-img-container" style="margin-top: 20px;">
+                            <img src="tpinfobae/noticia3foto4.png" alt="Argentina Inglaterra 1986">
+                            <div class="caption">Diego Maradona hizo dos de los goles más recordados en la historia de
+                                los mundiales ante Inglaterra (Reuters/Juha Tamminen/File Photo)</div>
+                        </div>
+
+                        <p>El duelo de Argentina ante Inglaterra en el estadio Azteca está marcado por los dos goles más
+                            recordados de la Copa del Mundo: la "Mano de Dios" y la obra maestra de Diego Maradona. El
+                            contexto político posterior a la guerra de Malvinas añadió tensión y simbolismo al
+                            enfrentamiento.</p>
+                        <p>El impacto cultural de las acciones de Maradona, que primero usó la mano para abrir el
+                            marcador y luego dejó atrás a cinco rivales para convertir el "Gol del Siglo". El triunfo
+                            selló la clasificación argentina rumbo al título y fortaleció el mito de Maradona como
+                            símbolo nacional.</p>
+                        <p>"Aquel partido —disputado en un campo pésimo ante casi 115.000 personas en el Estadio Azteca
+                            de Ciudad de México— será recordado para siempre por los dos goles de Maradona, que
+                            resumieron a la perfección la dualidad de su carrera. Fue un jugador que alcanzó valores
+                            futbolísticas sin precedentes, pero que siempre estuvo rodeado de polémica, incluyendo el
+                            consumo excesivo de cocaína, vínculos con la mafia y violencia en el terreno de juego",
+                            remarcaron.</p>
+
+                        <h3 style="margin-top:20px;margin-bottom:10px;">5. Brasil 1-7 Alemania (Semifinal, Mundial 2014)
+                        </h3>
+
+                        <div class="main-img-container" style="margin-top: 20px;">
+                            <img src="tpinfobae/noticia3foto5.png" alt="Brasil Alemania 2014">
+                            <div class="caption">Alemania humilló a Brasil en el Mundial 2014 (Shutterstock /The Grosby
+                                Group)</div>
+                        </div>
+
+                        <p>La goleada de Alemania ante Brasil en el Mineirao representa una de las derrotas más
+                            humillantes para un país anfitrión. El seleccionado alemán marcó cinco goles en menos de
+                            media hora y desmanteló la estructura defensiva brasileña. El 7-1 final sorprendió al mundo
+                            y generó una crisis institucional en el fútbol brasileño.</p>
+                        <p>The New York Times califica este partido como una redefinición de la vulnerabilidad
+                            futbolística. La diferencia táctica y emocional entre ambos equipos quedó expuesta, y el
+                            impacto se sintió en todos los niveles: desde la formación de juveniles hasta las políticas
+                            deportivas.</p>
+                        <p>"Quizás el resultado más impactante en la historia de la Copa del Mundo, la aplastante
+                            victoria de Alemania sobre Brasil en Belo Horizonte fue tanto un triunfo para los eventuales
+                            campeones del torneo como un cataclismo para el país anfitrión", soltaron.</p>
+
+                        <h3 style="margin-top:20px;margin-bottom:10px;">6. Suecia 2-5 Brasil (Final, Mundial 1958)</h3>
+
+                        <div class="main-img-container" style="margin-top: 20px;">
+                            <img src="tpinfobae/noticia3foto6.png" alt="Suecia Brasil 1958">
+                            <div class="caption">Un joven Pelé hizo historia en 1958 (AP Photo/File)</div>
+                        </div>
+
+                        <p>La consagración de Brasil en Suecia 1958 marcó el nacimiento de una dinastía y el debut
+                            estelar de Pelé con apenas 17 años. El equipo sudamericano venció 5-2 al anfitrión en una
+                            exhibición de talento, con dos goles de Pelé y uno de Vavá.</p>
+                        <p>La final de Estocolmo simbolizó la irrupción de una nueva generación de futbolistas
+                            brasileños y el inicio de la hegemonía sudamericana. "La primera de las cinco victorias de
+                            Brasil en la Copa del Mundo, un récord histórico, se recuerda sobre todo por el surgimiento
+                            del joven Pelé, de 17 años, la figura con la que más se asocia el torneo", escribieron.</p>
+                        <p>La victoria fue celebrada como un triunfo colectivo y sentó las bases del estilo ofensivo que
+                            caracteriza a Brasil. El impacto cultural y deportivo se extendió a lo largo de las décadas
+                            siguientes.</p>
+
+                        <h3 style="margin-top:20px;margin-bottom:10px;">7. Alemania Federal 2-1 Países Bajos (Final,
+                            Mundial 1974)</h3>
+
+                        <div class="main-img-container" style="margin-top: 20px;">
+                            <img src="tpinfobae/noticia3foto7.png" alt="Alemania Holanda 1974">
+                            <div class="caption">La Naranja mecánica se quedó a las puertas de coronar (AP Photo, File)
+                            </div>
+                        </div>
+
+                        <p>La final de Múnich 1974 enfrentó a la Alemania Federal de Franz Beckenbauer ante los
+                            revolucionarios Países Bajos de Johan Cruyff. El partido representó el choque entre el
+                            "fútbol total" holandés y la disciplina alemana.</p>
+                        <p>The New York Times señala que este encuentro cambió la forma de entender la táctica y la
+                            preparación física en el fútbol. Alemania Federal conquistó su segundo título y Países Bajos
+                            ganó respeto mundial, aunque no la copa. "Fue el nacimiento de una nueva era táctica",
+                            subraya el análisis.</p>
+
+                        <h3 style="margin-top:20px;margin-bottom:10px;">8. Uruguay 4-2 Argentina (Final, Mundial 1930)
+                        </h3>
+
+                        <div class="main-img-container" style="margin-top: 20px;">
+                            <img src="tpinfobae/noticia3foto8.png" alt="Uruguay Argentina 1930">
+                            <div class="caption">Uruguay se quedó con la primera Copa del Mundo (EFE)</div>
+                        </div>
+
+                        <p>La primera final de la historia de la Copa del Mundo enfrentó a Uruguay y Argentina en
+                            Montevideo. El partido, jugado ante 93.000 espectadores, terminó 4-2 a favor del local, que
+                            se consagró como el primer campeón mundial.</p>
+                        <p>El medio destaca la importancia fundacional de este encuentro, que estableció el formato y la
+                            pasión de los mundiales. Uruguay remontó el marcador en el segundo tiempo y desató una
+                            celebración nacional sin precedentes. El triunfo consolidó la identidad futbolística
+                            uruguaya a nivel internacional.</p>
+                        <p>La final de 1930 sentó las bases del profesionalismo y la rivalidad sudamericana en el fútbol
+                            mundial.</p>
+
+                        <h3 style="margin-top:20px;margin-bottom:10px;">9. Alemania Federal 3-2 Hungría (Final, Mundial
+                            1954)</h3>
+
+                        <div class="main-img-container" style="margin-top: 20px;">
+                            <img src="tpinfobae/noticia3foto9.png" alt="Alemania Hungria 1954">
+                            <div class="caption">El Milagro de Berna, la final de 1954 (Grosby)</div>
+                        </div>
+
+                        <p>La final de Suiza 1954 es conocida como el "milagro de Berna". Hungría, invicta durante
+                            cuatro años y favorita indiscutida, se adelantó 2-0, pero Alemania Federal remontó y ganó
+                            3-2. El partido significó la consagración del fútbol alemán y el final de la era dorada
+                            húngara.</p>
+                        <p>La derrota húngara fue un shock para el deporte y redefinió las expectativas sobre los
+                            favoritos. "La selección húngara de principios de la década de 1950 fue una de las mejores
+                            de la historia del fútbol, y su dominio quedó perfectamente reflejado en sus dos humillantes
+                            victorias sobre Inglaterra en años consecutivos, que rompieron todos los mitos", afirmó el
+                            medio.</p>
+                        <p>El milagro de Berna inspiró a generaciones de futbolistas alemanes y consolidó la reputación
+                            del país en el escenario mundial.</p>
+
+                        <h3 style="margin-top:20px;margin-bottom:10px;">10. Italia 3-2 Brasil (Segunda fase, Mundial
+                            1982)</h3>
+
+                        <div class="main-img-container" style="margin-top: 20px;">
+                            <img src="tpinfobae/noticia3foto10.png" alt="Italia Brasil 1982">
+                            <div class="caption">"Fue el día que el fútbol murió", resumió Zico (Credit: Action
+                                Images/File Photo)</div>
+                        </div>
+
+                        <p>El último puesto corresponde al duelo entre Italia y Brasil en la segunda fase de España
+                            1982. Paolo Rossi marcó tres goles y eliminó a la favorita Brasil, que maravilló al mundo
+                            por su juego ofensivo pero quedó fuera del torneo.</p>
+                        <p>Ese partido simbolizó la transición entre el fútbol espectáculo y el pragmatismo táctico. La
+                            derrota brasileña marcó el final de una era y sentó las bases para un enfoque más
+                            resultadista en el futuro. "Fue el día que el fútbol murió", resumió Zico, citado por el
+                            medio.</p>
+                        <p>La eliminación de Brasil no solo sorprendió a los aficionados, sino que redefinió las
+                            prioridades del fútbol sudamericano y mundial.</p>
+
+                        <!-- Tambien te puede interesar -->
+                        <div class="tambien-interesar"
+                            style="background-color: var(--primary-orange); color: white; padding: 15px; border-radius: 10px; margin-top: 30px;">
+                            <h2
+                                style="text-align: center; text-transform: uppercase; font-size: 20px; font-weight: normal; margin-bottom: 15px;">
+                                Tambien te puede interesar</h2>
+                            <div class="horizontal-scroll">
+                                <div>
+                                    <img src="tpinfobae/fotomenem.png" alt="Noticia 1"
+                                        style="width: 100%; display: block;">
+                                    <div style="font-weight: bold; font-size: 14px; margin-top: 5px;">Hallaron muerto a
+                                        un
+                                        amigo de Martin Menem: la hipótesis de la viuda negra</div>
+                                </div>
+                                <div>
+                                    <img src="tpinfobae/fotofutbol.png" alt="Noticia 2"
+                                        style="width: 100%; display: block;">
+                                    <div style="font-weight: bold; font-size: 14px; margin-top: 5px;">Un prestigioso
+                                        diario eligió los 10 mejores partidos en la historia de los Mundiales</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mas noticias -->
+                        <div class="mas-noticias" style="margin-top: 30px;">
+                            <h2
+                                style="text-align: center; text-transform: uppercase; font-size: 20px; font-weight: normal; margin-bottom: 20px;">
+                                Mas Noticias</h2>
+                            <div class="horizontal-scroll">
+                                <!-- Row 1 -->
+                                <div class="article-tiny">
+                                    <img src="tpinfobae/fotoproyectominero.png" alt="News 1"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">Polémica por un megaproyecto
+                                        minero que importará una ciudad para 5.000 trabajadores directamente de China
+                                    </h4>
+                                </div>
+                                <div class="article-tiny">
+                                    <img src="tpinfobae/fotomenem.png" alt="News 2"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">Hallaron muerto a un amigo
+                                        de
+                                        Martín Menem: la hipótesis de la viuda negra</h4>
+                                </div>
+                                <div class="article-tiny">
+                                    <img src="tpinfobae/fotofutbol.png" alt="News 3"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">Un prestigioso diario eligió
+                                        los 10 mejores partidos en la historia de los Mundiales</h4>
+                                </div>
+                                <div class="article-tiny">
+                                    <img src="tpinfobae/fotoindio.png" alt="News 4"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">La autopsia del Indio Solari
+                                        determinó que murió de un ACV hemorrágico</h4>
+                                </div>
+                                <!-- Row 2 -->
+                                <div class="article-tiny">
+                                    <img src="tpinfobae/fotoproyectominero.png" alt="News 1"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">Polémica por un megaproyecto
+                                        minero que importará una ciudad para 5.000 trabajadores directamente de China
+                                    </h4>
+                                </div>
+                                <div class="article-tiny">
+                                    <img src="tpinfobae/fotomenem.png" alt="News 2"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">Hallaron muerto a un amigo
+                                        de
+                                        Martín Menem: la hipótesis de la viuda negra</h4>
+                                </div>
+                                <div class="article-tiny">
+                                    <img src="tpinfobae/fotofutbol.png" alt="News 3"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">Un prestigioso diario eligió
+                                        los 10 mejores partidos en la historia de los Mundiales</h4>
+                                </div>
+                                <div class="article-tiny">
+                                    <img src="tpinfobae/fotoindio.png" alt="News 4"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2;">La autopsia del Indio Solari
+                                        determinó que murió de un ACV hemorrágico</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div><!-- end content-full -->
+
+                    <div id="content-summarized" style="display:none;">
+                        <div class="meta">
+                            <span>9 Jun, 2026</span>
+                            <span>Tiempo estimado de lectura:<br><a href="#"
+                                    style="color:#007bff; text-decoration:underline;">01:30mins</a></span>
+                        </div>
+
+                        <h1>Un prestigioso diario eligió los 10 mejores partidos en la historia de los Mundiales: los 3
+                            de Argentina en el ranking</h1>
+
+                        <div class="subtitle">
+                            La publicación incluyó encuentros emblemáticos del torneo y destacó tres actuaciones
+                            inolvidables del conjunto albiceleste entre los hitos más recordados del certamen
+                        </div>
+
+                        <div class="main-img-container">
+                            <img src="tpinfobae/fotofutbol.png" alt="Mundiales" style="width: 100%; display: block;">
+                        </div>
+                        <div class="caption">The New York Times elaboró un ranking con los mejores partidos en la
+                            historia de los mundiales</div>
+
+                        <h3 style="margin-top:20px;margin-bottom:10px;">El Top 10 de los Mundiales (Según The New York
+                            Times)</h3>
+
+                        <p><strong>1. Brasil 4-1 Italia (Final, México 1970):</strong> Consagró el tricampeonato de
+                            Brasil y el retiro mundialista de Pelé. Quedó grabado por la excelencia colectiva del "jogo
+                            bonito" y el famoso gol de Carlos Alberto.</p>
+
+                        <p><strong>2. Brasil 1-2 Uruguay (Ronda final, Brasil 1950):</strong> El mítico "Maracanazo".
+                            Uruguay silenció a más de 170.000 personas al remontar el partido con un gol de Alcides
+                            Ghiggia, provocando una histórica crisis emocional y deportiva en Brasil.</p>
+
+                        <p><strong>3. Argentina 3(4) - 3(2) Francia (Final, Qatar 2022):</strong> Catalogada como la
+                            final más emocionante de la era moderna. Un drama absoluto con un duelo generacional letal
+                            entre Lionel Messi y Kylian Mbappé, que terminó coronando a Messi en la tanda de penales.
+                        </p>
+
+                        <div class="main-img-container" style="margin-top: 20px;">
+                            <img src="tpinfobae/noticia3foto3.png" alt="Argentina Francia 2022">
+                            <div class="caption">La atajada del Dibu Martínez a Randal Kolo Muani, clave en la final de
+                                Qatar 2022<br>(REUTERS/Molly Darlington)</div>
+                        </div>
+
+                        <p><strong>4. Argentina 2-1 Inglaterra (Cuartos de final, México 1986):</strong> Inmortalizado
+                            por la dualidad total de Diego Maradona en un contexto de altísima tensión política
+                            post-Malvinas. En el mismo partido ocurrieron los dos goles más icónicos de los mundiales:
+                            la polémica "Mano de Dios" y la obra maestra del "Gol del Siglo".</p>
+
+                        <div class="main-img-container" style="margin-top: 20px;">
+                            <img src="tpinfobae/noticia3foto4.png" alt="Argentina Inglaterra 1986">
+                            <div class="caption">Diego Maradona hizo dos de los goles más recordados en la historia de
+                                los mundiales ante Inglaterra (Reuters/Juha Tamminen/File Photo)</div>
+                        </div>
+
+                        <p><strong>5. Brasil 1-7 Alemania (Semifinal, Brasil 2014):</strong> El "Mineirazo". La derrota
+                            más humillante para un país anfitrión en la historia del torneo, donde Alemania desmanteló
+                            por completo a Brasil en media hora de juego.</p>
+
+                        <p><strong>6. Suecia 2-5 Brasil (Final, Suecia 1958):</strong> El nacimiento de la hegemonía
+                            brasileña y la irrupción mundial de un Pelé de tan solo 17 años, quien anotó dos goles en la
+                            final.</p>
+
+                        <p><strong>7. Alemania Federal 2-1 Países Bajos (Final, Alemania 1974):</strong> El choque de
+                            estilos definitivo. La disciplina alemana de Franz Beckenbauer logró vencer al
+                            revolucionario e histórico "Fútbol Total" de la Holanda de Johan Cruyff.</p>
+
+                        <p><strong>8. Uruguay 4-2 Argentina (Final, Uruguay 1930):</strong> La primera final de la
+                            historia. Jugada en Montevideo ante 93.000 espectadores, sentó las bases de la pasión y la
+                            rivalidad rioplatense.</p>
+
+                        <div class="main-img-container" style="margin-top: 20px;">
+                            <img src="tpinfobae/noticia3foto8.png" alt="Uruguay Argentina 1930">
+                            <div class="caption">Uruguay se quedó con la primera Copa del Mundo (EFE)</div>
+                        </div>
+
+                        <p><strong>9. Alemania Federal 3-2 Hungría (Final, Suiza 1954):</strong> Conocido como "El
+                            milagro de Berna". La poderosa e invicta Hungría era la gran favorita, pero Alemania logró
+                            una remontada histórica que redefinió el fútbol germano.</p>
+
+                        <p><strong>10. Italia 3-2 Brasil (Segunda fase, España 1982):</strong> Con un triplete de Paolo
+                            Rossi, Italia eliminó a uno de los mejores equipos brasileños de la historia. Según Zico,
+                            fue "el día que el fútbol murió", marcando el triunfo del pragmatismo táctico sobre el
+                            fútbol espectáculo.</p>
+
+                        <p><strong>La polémica de los ausentes:</strong> Los analistas del diario aclararon que dejaron
+                            fuera de la lista otros partidos con enorme peso histórico o político, como la final de
+                            Italia 1934 (utilizada por el régimen fascista de Mussolini), la única consagración de
+                            Inglaterra en 1966, o el título de Italia en 2006 en medio del escándalo local del
+                            Calciopoli.</p>
+
+                        <!-- Otros resumenes -->
+                        <div class="tambien-interesar"
+                            style="background-color: var(--primary-orange); color: white; padding: 15px; border-radius: 10px; margin-top: 30px;">
+                            <h2
+                                style="text-align: center; text-transform: uppercase; font-size: 20px; font-weight: normal; margin-bottom: 15px;">
+                                OTROS RESUMENES</h2>
+                            <div class="horizontal-scroll">
+                                <div>
+                                    <img src="tpinfobae/fotoproyectominero.png" alt="Noticia 1"
+                                        style="width: 100%; display: block;">
+                                    <div style="font-weight: bold; font-size: 14px; margin-top: 5px;">Polémica por un
+                                        megaproyecto minero que importará una ciudad para 5.000 trabajadores
+                                        directamente de China</div>
+                                </div>
+                                <div>
+                                    <img src="tpinfobae/fotomenem.png" alt="Noticia 2"
+                                        style="width: 100%; display: block;">
+                                    <div style="font-weight: bold; font-size: 14px; margin-top: 5px;">Hallaron muerto a
+                                        un amigo de Martin Menem: la hipótesis de la viuda negra</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mas noticias -->
+                        <div class="mas-noticias" style="background-color: white; padding: 15px; margin-top: 30px;">
+                            <h2
+                                style="text-align: center; text-transform: uppercase; font-size: 20px; font-weight: normal; margin-bottom: 20px; color: black;">
+                                MAS NOTICIAS</h2>
+                            <div class="horizontal-scroll">
+                                <div class="article-tiny"><img src="tpinfobae/fotoproyectominero.png" alt="News 1"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2; color: black;">Polémica por
+                                        un megaproyecto minero que importará una ciudad para 5.000 trabajadores
+                                        directamente de China</h4>
+                                </div>
+                                <div class="article-tiny"><img src="tpinfobae/fotomenem.png" alt="News 2"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2; color: black;">Hallaron
+                                        muerto a un amigo de Martín Menem: la hipótesis de la viuda negra</h4>
+                                </div>
+                                <div class="article-tiny"><img src="tpinfobae/fotofutbol.png" alt="News 3"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2; color: black;">Un prestigioso
+                                        diario eligió los 10 mejores partidos en la historia de los Mundiales</h4>
+                                </div>
+                                <div class="article-tiny"><img src="tpinfobae/fotoindio.png" alt="News 4"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2; color: black;">La autopsia
+                                        del Indio Solari determinó que murió de un ACV hemorrágico</h4>
+                                </div>
+                                <div class="article-tiny"><img src="tpinfobae/fotoproyectominero.png" alt="News 1"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2; color: black;">Polémica por
+                                        un megaproyecto minero que importará una ciudad para 5.000 trabajadores
+                                        directamente de China</h4>
+                                </div>
+                                <div class="article-tiny"><img src="tpinfobae/fotomenem.png" alt="News 2"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2; color: black;">Hallaron
+                                        muerto a un amigo de Martín Menem: la hipótesis de la viuda negra</h4>
+                                </div>
+                                <div class="article-tiny"><img src="tpinfobae/fotofutbol.png" alt="News 3"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2; color: black;">Un prestigioso
+                                        diario eligió los 10 mejores partidos en la historia de los Mundiales</h4>
+                                </div>
+                                <div class="article-tiny"><img src="tpinfobae/fotoindio.png" alt="News 4"
+                                        style="width: 100%; display: block; order: 1;">
+                                    <h4 style="font-size: 11px; margin-top: 5px; order: 2; color: black;">La autopsia
+                                        del Indio Solari determinó que murió de un ACV hemorrágico</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </article>
+            </main>
+
+            <!-- Right Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-lectura-rapida">
+                    <h3>Lectura rapida</h3>
+                    <label class="switch">
+                        <input type="checkbox" id="lectura-rapida-toggle">
+                        <span class="slider"></span>
+                    </label>
+                    <div class="time" style="display:block; text-align:center;">
+                        Tiempo estimado de<br>lectura:<br>01:00mins
+                    </div>
+                </div>
+
+                <h2>RESUMEN DEL DIA EN 3 MINUTOS</h2>
+                <p>Esto pasó desde que te fuiste</p>
+
+                <!-- Sidebar Cards -->
+                <div class="sidebar-card">
+                    <img src="historia/Instagram post - 11.png" style="width: 100%; height: auto; display: block;">
+                    <div class="icon">★</div>
+                </div>
+                <div class="sidebar-card">
+                    <img src="historia/Instagram post - 9.png" style="width: 100%; height: auto; display: block;">
+                    <div class="icon">★</div>
+                </div>
+                <div class="sidebar-card">
+                    <img src="historia/story digital.png" style="width: 100%; height: auto; display: block;">
+                    <div class="icon">★</div>
+                </div>
+                <div class="sidebar-card">
+                    <img src="historia/lospaross.png" style="width: 100%; height: auto; display: block;">
+                    <div class="icon">★</div>
+                </div>
+                <div class="sidebar-card">
+                    <img src="historia/historias.gif" style="width: 100%; height: auto; display: block;">
+                    <div class="icon">★</div>
+                </div>
+                <br>
+                <p style="font-weight: bold; border-top: 1px solid rgba(255,255,255,0.5); padding-top: 10px;">Por si
+                    queres ver de nuevo</p>
+                <div class="sidebar-card">
+                    <img src="historia/Un senador libertario reveló que Adorni les explicó cuál es su situación judicial durante las reuniones en la Rosada.png"
+                        style="width: 100%; height: auto; display: block;">
+                    <div class="icon">★</div>
+                </div>
+                <div class="sidebar-card">
+                    <video src="historia/Argentina volvió a entrenarse tras el triunfo ante Austria.mp4"
+                        style="width: 100%; height: auto; display: block;" autoplay loop muted></video>
+                    <div class="icon">★</div>
+                </div>
+                <div class="sidebar-card">
+                    <img src="historia/3 (1).png" style="width: 100%; height: auto; display: block;">
+                    <div class="icon">★</div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="footer-logo">infobae</div>
+            <div class="social-icons">
+                <div class="social-circle bg-telegram"><img src="fotos/telegrama 1.svg" alt=""></div>
+                <div class="social-circle bg-linkedin"><img src="fotos/linkedin 1.svg" alt=""></div>
+                <div class="social-circle bg-facebook"><img src="fotos/facebook 1.svg" alt=""></div>
+                <div class="social-circle bg-x"><img src="fotos/gorjeo 1.svg" alt=""></div>
+                <div class="social-circle bg-instagram"><img src="fotos/instagram 1.svg" alt=""></div>
+                <div class="social-circle bg-youtube"><img src="fotos/youtube 2.svg" alt=""></div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('lectura-rapida-toggle-mobile').addEventListener('change', function () {
+            var fullContent = document.getElementById('content-full');
+            var sumContent = document.getElementById('content-summarized');
+            var mainCol = document.querySelector('.main-content');
+
+            if (this.checked) {
+                fullContent.style.display = 'none';
+                sumContent.style.display = 'block';
+                mainCol.classList.add('summarized-mode');
+            } else {
+                fullContent.style.display = 'block';
+                sumContent.style.display = 'none';
+                mainCol.classList.remove('summarized-mode');
+            }
+        });
+    </script>
+</body>
+
+</html>

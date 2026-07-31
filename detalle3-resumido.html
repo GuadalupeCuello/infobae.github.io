@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle 3 Resumido - Infobae Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter for clean UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Grilla principal de 12 columnas */
+        .main-grid {
+            max-width: var(--max-width, 1200px);
+            margin: 40px auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+
+        .main-content {
+            grid-column: 1 / span 8;
+        }
+
+        .sidebar {
+            grid-column: 10 / span 3;
+            /* Deja 1 columna de gap entre el 8 y el 10 */
+        }
+
+        /* Estilos específicos del artículo en MODO RESUMIDO (OSCURO) */
+        .article-detail.summarized-mode {
+            background-color: #0b0c10;
+            color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .article-detail.summarized-mode h1 {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+
+        .article-detail.summarized-mode .subtitle {
+            font-size: 20px;
+            color: #cccccc;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .article-detail.summarized-mode .meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .article-detail.summarized-mode .meta-date {
+            font-size: 14px;
+            color: #cccccc;
+        }
+
+        .article-detail.summarized-mode .meta-time {
+            font-size: 14px;
+            font-weight: bold;
+            text-align: right;
+            color: #ffffff;
+        }
+
+        .article-detail.summarized-mode .meta-time span {
+            font-size: 16px;
+        }
+
+        .article-detail.summarized-mode p {
+            font-size: 16px;
+            /* Letra un poco más chica para el resumen */
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #ffffff;
+        }
+
+        .article-detail.summarized-mode strong {
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .article-detail.summarized-mode h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+
+        .main-img-container {
+            margin-bottom: 30px;
+        }
+
+        .main-img-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .article-detail.summarized-mode .caption {
+            font-size: 14px;
+            color: #aaaaaa;
+            padding-top: 10px;
+            border-top: 1px solid #444;
+            margin-top: 5px;
+        }
+
+        /* Sidebar - Lectura rapida */
+        .sidebar-lectura-rapida {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .sidebar-lectura-rapida h3 {
+            font-size: 18px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--infobae-orange, #F68E1E);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Sidebar - Resumen en 3 Minutos */
+        .sidebar h2 {
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .sidebar p.subtitle-resumen {
+            font-size: 14px;
+            color: var(--text-light, #555);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-card {
+            position: relative;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .sidebar-card img,
+        .sidebar-card video {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            display: block;
+        }
+
+        .sidebar-card .icon-overlay {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background-color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #E1306C;
+            font-size: 16px;
+        }
+
+        /* También te puede interesar */
+        .tambien-interesar {
+            background-color: var(--infobae-orange, #F68E1E);
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 8px;
+        }
+
+        .tambien-interesar h2 {
+            color: white;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .tambien-interesar-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .tambien-card img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .tambien-card h4 {
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        /* Mas Noticias */
+        .mas-noticias h2 {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .mas-noticias-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .mas-noticias-grid .article-mini img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .mas-noticias-grid .article-mini h4 {
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Main Navigation Bar -->
+    <header class="top-header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="logo">infobae</div>
+            </div>
+            <nav class="main-nav">
+                <a href="#">Argentina</a>
+                <a href="#">Mundo</a>
+                <a href="#">Últimas Noticias</a>
+                <a href="resumen.html">Resumen del día</a>
+            </nav>
+            <div class="header-right">
+                <span class="date">11 Jun, 2026</span>
+                <span class="user-icon"><i class="fa-regular fa-user"></i></span>
+                <span class="undo-icon"><a href="index.html" style="color: inherit;"><i
+                            class="fa-solid fa-arrow-rotate-left"></i></a></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Grid (12 Columns) -->
+    <div class="main-grid">
+        <!-- Left Column: Main Content (8 Columns) -->
+        <main class="main-content">
+            <article class="article-detail summarized-mode">
+                <!-- Meta Info -->
+                <div class="meta">
+                    <div class="meta-date">9 Jun, 2026</div>
+                    <div class="meta-time">
+                        Tiempo estimado de lectura:<br>
+                        <span>01:30mins</span>
+                    </div>
+                </div>
+
+                <!-- Title & Subtitle -->
+                <h1>Un prestigioso diario eligió los 10 mejores partidos en la historia de los Mundiales: los 3 de
+                    Argentina en el ranking</h1>
+                <div class="subtitle">
+                    La publicación incluyó encuentros emblemáticos del torneo y destacó tres actuaciones inolvidables
+                    del conjunto albiceleste entre los hitos más recordados del certamen
+                </div>
+
+                <!-- Main Image 1 (Grid) -->
+                <div class="main-img-container"
+                    style="display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 5px;">
+                    <img src="tpinfobae/fotofutbol.png" alt="Img1"
+                        style="width: 100%; height: 100%; object-fit: cover; margin:0;">
+                </div>
+                <div class="caption" style="margin-bottom: 30px;">
+                    The New York Times elaboró un ranking con los mejores partidos en la historia de los mundiales
+                </div>
+
+                <!-- Summarized Paragraphs -->
+                <h3>El Top 10 de los Mundiales (Según The New York Times)</h3>
+
+                <p><strong>1. Brasil 4-1 Italia (Final, México 1970):</strong> Consagró el tricampeonato de Brasil y el
+                    retiro mundialista de Pelé. Quedó grabado por la excelencia colectiva del "jogo bonito" y el famoso
+                    gol de Carlos Alberto.</p>
+
+                <p><strong>2. Brasil 1-2 Uruguay (Ronda final, Brasil 1950):</strong> El mítico "Maracanazo". Uruguay
+                    silenció a más de 170.000 personas al remontar el partido con un gol de Alcides Ghiggia, provocando
+                    una histórica crisis emocional y deportiva en Brasil.</p>
+
+                <p><strong>3. Argentina 3(4) - 3(2) Francia (Final, Qatar 2022):</strong> Catalogada como la final más
+                    emocionante de la era moderna. Un drama absoluto con un duelo generacional letal entre Lionel Messi
+                    y Kylian Mbappé, que terminó coronando a Messi en la tanda de penales.</p>
+
+                <div class="main-img-container" style="margin-top: 20px;">
+                    <img src="tpinfobae/noticia3foto3.png" alt="Argentina Francia 2022">
+                    <div class="caption">La atajada del Dibu Martínez a Randal Kolo Muani, clave en la final de Qatar
+                        2022<br>(REUTERS/Molly Darlington)</div>
+                </div>
+
+                <p><strong>4. Argentina 2-1 Inglaterra (Cuartos de final, México 1986):</strong> Inmortalizado por la
+                    dualidad total de Diego Maradona en un contexto de altísima tensión política post-Malvinas. En el
+                    mismo partido ocurrieron los dos goles más icónicos de los mundiales: la polémica "Mano de Dios" y
+                    la obra maestra del "Gol del Siglo".</p>
+
+                <div class="main-img-container" style="margin-top: 20px;">
+                    <img src="tpinfobae/noticia3foto4.png" alt="Argentina Inglaterra 1986">
+                    <div class="caption">Diego Maradona hizo dos de los goles más recordados en la historia de los
+                        mundiales ante Inglaterra (Reuters/Juha Tamminen/File Photo)</div>
+                </div>
+
+                <p><strong>5. Brasil 1-7 Alemania (Semifinal, Brasil 2014):</strong> El "Mineirazo". La derrota más
+                    humillante para un país anfitrión en la historia del torneo, donde Alemania desmanteló por completo
+                    a Brasil en media hora de juego.</p>
+
+                <p><strong>6. Suecia 2-5 Brasil (Final, Suecia 1958):</strong> El nacimiento de la hegemonía brasileña y
+                    la irrupción mundial de un Pelé de tan solo 17 años, quien anotó dos goles en la final.</p>
+
+                <p><strong>7. Alemania Federal 2-1 Países Bajos (Final, Alemania 1974):</strong> El choque de estilos
+                    definitivo. La disciplina alemana de Franz Beckenbauer logró vencer al revolucionario e histórico
+                    "Fútbol Total" de la Holanda de Johan Cruyff.</p>
+
+                <p><strong>8. Uruguay 4-2 Argentina (Final, Uruguay 1930):</strong> La primera final de la historia.
+                    Jugada en Montevideo ante 93.000 espectadores, sentó las bases de la pasión y la rivalidad
+                    rioplatense.</p>
+
+                <div class="main-img-container" style="margin-top: 20px;">
+                    <img src="tpinfobae/noticia3foto8.png" alt="Uruguay Argentina 1930">
+                    <div class="caption">Uruguay se quedó con la primera Copa del Mundo (EFE)</div>
+                </div>
+
+                <p><strong>9. Alemania Federal 3-2 Hungría (Final, Suiza 1954):</strong> Conocido como "El milagro de
+                    Berna". La poderosa e invicta Hungría era la gran favorita, pero Alemania logró una remontada
+                    histórica que redefinió el fútbol germano.</p>
+
+                <p><strong>10. Italia 3-2 Brasil (Segunda fase, España 1982):</strong> Con un triplete de Paolo Rossi,
+                    Italia eliminó a uno de los mejores equipos brasileños de la historia. Según Zico, fue "el día que
+                    el fútbol murió", marcando el triunfo del pragmatismo táctico sobre el fútbol espectáculo.</p>
+
+                <p><strong>La polémica de los ausentes:</strong> Los analistas del diario aclararon que dejaron fuera de
+                    la lista otros partidos con enorme peso histórico o político, como la final de Italia 1934
+                    (utilizada por el régimen fascista de Mussolini), la única consagración de Inglaterra en 1966, o el
+                    título de Italia en 2006 en medio del escándalo local del Calciopoli.</p>
+
+            </article>
+
+            <!-- También Te Puede Interesar -->
+            <div class="tambien-interesar">
+                <h2>OTROS RESUMENES</h2>
+                <div class="tambien-interesar-grid">
+                    <div class="tambien-card">
+                        <img src="tpinfobae/fotomenem.png" alt="Noticia 1">
+                        <h4>Hallaron muerto a un amigo de Martín Menem: la hipótesis de la viuda negra</h4>
+                    </div>
+                    <div class="tambien-card">
+                        <img src="tpinfobae/fotofutbol.png" alt="Noticia 2">
+                        <h4>Un prestigioso diario eligió los 10 mejores partidos en la historia de los Mundiales</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mas Noticias Grid -->
+            <div class="mas-noticias">
+                <h2>MÁS NOTICIAS</h2>
+                <div class="mas-noticias-grid">
+                    <article class="article-mini">
+                        <img src="tpinfobae/fotoproyectominero.png" alt="News 1">
+                        <h4>Polémica por un megaproyecto minero que importará una ciudad para 5.000 trabajadores
+                            directamente de China</h4>
+                    </article>
+                    <article class="article-mini">
+                        <img src="tpinfobae/fotomenem.png" alt="News 2">
+                        <h4>Hallaron muerto a un amigo de Martín Menem: la hipótesis de la viuda negra</h4>
+                    </article>
+                    <article class="article-mini">
+                        <img src="tpinfobae/fotofutbol.png" alt="News 3">
+                        <h4>Un prestigioso diario eligió los 10 mejores partidos en la historia de los Mundiales: los 3
+                            de Argentina</h4>
+                    </article>
+                    <article class="article-mini">
+                        <img src="tpinfobae/fotoindio.png" alt="News 4">
+                        <h4>La autopsia del Indio Solari determinó que murió de un ACV hemorrágico</h4>
+                    </article>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar (3 Columns) -->
+        <aside class="sidebar">
+            <!-- Lectura Rápida -->
+            <div class="sidebar-lectura-rapida">
+                <h3>Lectura rápida</h3>
+                <!-- Toggle checked and redirects back to detalle3.html -->
+                <label class="switch">
+                    <input type="checkbox" id="lectura-rapida-toggle" checked
+                        onclick="window.location.href='detalle3.html'">
+                    <span class="slider"></span>
+                </label>
+                <div class="meta-time" style="text-align: center; width: 100%;">
+                    Tiempo estimado de lectura:<br>
+                    <span>01:30mins</span>
+                </div>
+            </div>
+
+            <!-- Resumen del día en 3 minutos -->
+            <h2>RESUMEN DEL DÍA<br>EN 3 MINUTOS</h2>
+            <p class="subtitle-resumen">Esto pasó desde que te fuiste</p>
+
+            <!-- Cards -->
+            <div class="sidebar-card">
+                <img src="historia/Instagram post - 11.png" alt="Historia 1">
+                <div class="icon-overlay"><i class="fa-brands fa-instagram"></i></div>
+            </div>
+            <div class="sidebar-card">
+                <img src="historia/Instagram post - 9.png" alt="Historia 2">
+                <div class="icon-overlay"><i class="fa-brands fa-instagram"></i></div>
+            </div>
+            <div class="sidebar-card">
+                <img src="historia/story digital.png" alt="Historia 3">
+                <div class="icon-overlay"><i class="fa-brands fa-instagram"></i></div>
+            </div>
+            <div class="sidebar-card">
+                <img src="historia/lospaross.png" alt="Historia 4">
+                <div class="icon-overlay"><i class="fa-brands fa-instagram"></i></div>
+            </div>
+            <div class="sidebar-card">
+                <img src="historia/historias.gif" alt="Historia 5">
+                <div class="icon-overlay"><i class="fa-brands fa-instagram"></i></div>
+            </div>
+
+            <p style="font-weight: bold; border-top: 1px solid #ddd; padding-top: 15px; margin-top: 20px;">Por si queres
+                ver de nuevo</p>
+            <div class="sidebar-card">
+                <img src="historia/Un senador libertario reveló que Adorni les explicó cuál es su situación judicial durante las reuniones en la Rosada.png"
+                    alt="Adorni">
+                <div class="icon-overlay"><i class="fa-brands fa-instagram"></i></div>
+            </div>
+            <div class="sidebar-card">
+                <video src="historia/Argentina volvió a entrenarse tras el triunfo ante Austria.mp4" autoplay loop
+                    muted></video>
+                <div class="icon-overlay"><i class="fa-brands fa-instagram"></i></div>
+            </div>
+            <div class="sidebar-card">
+                <img src="historia/3 (1).png" alt="Historia">
+                <div class="icon-overlay"><i class="fa-brands fa-instagram"></i></div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- SITE FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-logo">infobae</div>
+            <div class="social-icons">
+                <a href="#" class="social-icon telegram"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#" class="social-icon linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="social-icon facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="social-icon x-twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="#" class="social-icon instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-icon youtube"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

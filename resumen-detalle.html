@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle Economía - Infobae Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter for clean UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Nav for categories - specific to this page */
+        .category-nav-bar-white {
+            background-color: #ffffff;
+            padding: 15px 40px;
+            border-bottom: 1px solid #ddd;
+        }
+        .category-nav-bar-white .header-container {
+            max-width: var(--max-width, 1200px);
+            margin: 0 auto;
+        }
+        .category-nav-bar-white ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+            justify-content: flex-start;
+        }
+        .category-nav-bar-white a {
+            color: #000;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        /* 12-Column Grid Container with Dark Background */
+        .resumen-dark-wrapper {
+            background-color: #0b0c10; /* Very dark background */
+            width: 100%;
+        }
+
+        .main-grid {
+            max-width: var(--max-width, 1200px);
+            margin: 0 auto;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+        }
+
+        .main-content {
+            grid-column: 1 / span 8;
+            color: white;
+        }
+
+        .sidebar {
+            grid-column: 10 / span 3;
+            color: white;
+        }
+
+        /* Main Content Styles */
+        .section-category {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+        }
+
+        .article-title {
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .article-desc {
+            font-size: 16px;
+            color: #ccc;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        .article-hero {
+            width: 100%;
+            height: auto;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        .article-text p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .article-text strong {
+            font-weight: 800;
+        }
+
+        .divider-line {
+            border: 0;
+            border-top: 1px solid #333;
+            margin: 40px 0 20px 0;
+        }
+
+        .ver-noticia-btn {
+            display: block;
+            text-align: center;
+            font-weight: 800;
+            font-size: 16px;
+            color: #fff;
+            text-transform: uppercase;
+            text-decoration: none;
+            margin-bottom: 30px;
+        }
+
+        /* Carousel inside main content */
+        .mini-carousel {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .carousel-card {
+            background-color: transparent;
+            text-decoration: none;
+            display: block;
+        }
+
+        .carousel-card img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .carousel-card h4 {
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.3;
+            color: #fff;
+            margin: 0;
+        }
+
+        /* Sidebar Styles */
+        .dollar-card {
+            background-color: #111;
+            border: 1px solid #222;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .dollar-title {
+            font-size: 12px;
+            color: #8892b0;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .dollar-val {
+            font-size: 24px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .dollar-sub {
+            font-size: 11px;
+            color: #8892b0;
+        }
+
+        .sidebar h3 {
+            font-size: 18px;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-top: 30px;
+            margin-bottom: 5px;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .sidebar-subtitle {
+            font-size: 14px;
+            color: #8892b0;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-card {
+            position: relative;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .sidebar-card img, .sidebar-card video {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            display: block;
+        }
+
+        .sidebar-card .icon-overlay {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background-color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #E1306C;
+            font-size: 16px;
+        }
+        
+        .sidebar-link {
+            font-size: 14px;
+            font-weight: bold;
+            color: #fff;
+            margin: 20px 0 10px 0;
+        }
+
+        /* Footer */
+        .resumen-footer {
+            background-color: var(--infobae-orange, #F68E1E);
+            padding: 30px 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .resumen-footer .logo-large {
+            font-size: 48px;
+            font-weight: 800;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+        .resumen-footer .social-icons {
+            display: flex;
+            gap: 15px;
+            align-self: flex-end;
+        }
+        .resumen-footer .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            color: #333;
+            transition: transform 0.2s;
+        }
+        .resumen-footer .social-icon:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Main Navigation Bar (Orange) -->
+    <header class="top-header">
+        <div class="header-container">
+            <div class="header-left">
+                <a href="index.html" class="logo" style="color: white;">infobae</a>
+            </div>
+            <nav class="main-nav">
+                <a href="#">Argentina</a>
+                <a href="#">Mundo</a>
+                <a href="#">Últimas Noticias</a>
+                <a href="resumen.html">Resumen del día</a>
+            </nav>
+            <div class="header-right" style="color: white;">
+                <span class="date">11 Jun, 2026</span>
+                <span class="user-icon"><i class="fa-regular fa-user"></i></span>
+                <span class="undo-icon"><a href="index.html" style="color: inherit;"><i class="fa-solid fa-arrow-rotate-left"></i></a></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Secondary Category Nav (White) -->
+    <nav class="category-nav-bar-white">
+        <div class="header-container">
+            <ul>
+                <li><a href="#">POLITICA</a></li>
+                <li><a href="#">DEPORTES</a></li>
+                <li><a href="#">CULTURA</a></li>
+                <li><a href="#">SOCIEDAD</a></li>
+                <li><a href="#">CIENTIFICA</a></li>
+                <li><a href="#">FARANDULA</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Dark Wrapper for Main Content -->
+    <div class="resumen-dark-wrapper">
+        <div class="main-grid">
+            <!-- Left Column: Main Content (8 Columns) -->
+            <main class="main-content">
+                <div class="section-category">ECONOMIA</div>
+                
+                <!-- Article 1 -->
+                <article>
+                    <h1 class="article-title">Jornada financiera: Wall Street cayó con fuerza, arrastró a las acciones argentinas y subió el riesgo país</h1>
+                    <p class="article-desc">Los índices de Nueva York se desplomaron hasta 4,1%, con los títulos tecnológicos como los más afectados. El S&P Merval perdió 2,8% y el riesgo país ascendió a 499 puntos. El dólar subió a $1.460 en el Banco Nación y el BCRA compró USD 45 millones en el mercado</p>
+                    
+                    <img src="tpinfobae/fotoeconomia.png" alt="Wall Street" class="article-hero">
+                    
+                    <div class="article-text">
+                        <p><strong>Desplome en Wall Street:</strong> Los índices de Nueva York cayeron fuertemente (el Nasdaq bajó un 4,1%), liderados por las empresas tecnológicas. Esto ocurrió debido a que los datos de empleo en EE. UU. superaron las expectativas, lo que aleja la posibilidad de que la Reserva Federal baje las tasas de interés.</p>
+                        <p><strong>Impacto en Argentina:</strong> La caída global arrastró a los activos argentinos. El índice S&P Merval perdió un 2,8% y las acciones que cotizan en el exterior (ADR) sufrieron bajas generalizadas.</p>
+                        <p><strong>Riesgo País y Bonos:</strong> Los bonos soberanos en dólares cayeron un 0,7% en promedio, provocando que el riesgo país subiera 11 unidades hasta alcanzar los 499 puntos básicos.</p>
+                        <p><strong>Dólar y Reservas:</strong> El dólar oficial minorista subió levemente a $1.460 en el Banco Nación, mientras que el dólar libre (blue) se mantuvo estable en $1.435. El Banco Central compró USD 45 millones, pero las reservas brutas cayeron USD 502 millones debido a la devaluación del oro y pagos a organismos internacionales.</p>
+                    </div>
+
+                    <hr class="divider-line">
+                    <a href="#" class="ver-noticia-btn">VER NOTICIA COMPLETA</a>
+
+                    <!-- Carousel 1 -->
+                    <div class="mini-carousel">
+                        <a href="detalle.html" class="carousel-card">
+                            <img src="tpinfobae/fotoproyectominero.png" alt="News 1">
+                            <h4>Polémica por un megaproyecto minero que importará una ciudad para 5.000 trabajadores directamente de China</h4>
+                        </a>
+                        <a href="detalle2.html" class="carousel-card">
+                            <img src="tpinfobae/fotomenem.png" alt="News 2">
+                            <h4>Hallaron muerto a un amigo de Martín Menem: la hipótesis de la viuda negra</h4>
+                        </a>
+                        <a href="detalle3.html" class="carousel-card">
+                            <img src="tpinfobae/fotofutbol.png" alt="News 3">
+                            <h4>Un prestigioso diario eligió los 10 mejores partidos en la historia de los Mundiales</h4>
+                        </a>
+                        <a href="#" class="carousel-card">
+                            <img src="tpinfobae/fotoindio.png" alt="News 4">
+                            <h4>La autopsia del Indio Solari determinó que murió de un ACV hemorrágico</h4>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Article 2 -->
+                <article>
+                    <h1 class="article-title">Apertura comercial y PBI: según el FMI y el Banco Mundial, la economía argentina es una de las más cerradas del mundo</h1>
+                    <p class="article-desc">Se ubica 42° sobre 42 en intercambio de bienes y servicios sobre el PBI y 38° en ingreso por habitante. El Gobierno busca integración externa y estabilidad macro para crecer. Las idas y vueltas desde el retorno de la democracia</p>
+                    
+                    <img src="tpinfobae/fotoeconomia2.png" alt="Fábrica" class="article-hero">
+                    
+                    <div class="article-text">
+                        <p><strong>Economía ultracerrada:</strong> Según datos del Fondo Monetario Internacional (FMI) y del Banco Mundial, la economía argentina se ubica en el último puesto (42° sobre 42 países evaluados) en cuanto a apertura comercial, medida como la suma de exportaciones e importaciones sobre el Producto Bruto Interno (PBI).</p>
+                        <p><strong>Bajo PBI per cápita:</strong> En la misma muestra global, la Argentina se posiciona en el puesto 38° sobre 42 en cuanto al nivel de ingresos por habitante.</p>
+                        <p><strong>El objetivo del Gobierno:</strong> El ministro de Economía, Luis Caputo, y el viceministro, José Luis Daza, insisten en la necesidad de romper con el histórico sesgo anticomercial. El Gobierno busca estabilizar la macroeconomía y fomentar una mayor integración externa para impulsar el crecimiento económico y revertir décadas de aislamiento comercial.</p>
+                    </div>
+
+                    <hr class="divider-line">
+                    <a href="#" class="ver-noticia-btn">VER NOTICIA COMPLETA</a>
+
+                    <!-- Carousel 2 -->
+                    <div class="mini-carousel">
+                        <a href="detalle.html" class="carousel-card">
+                            <img src="tpinfobae/fotoproyectominero.png" alt="News 1">
+                            <h4>Polémica por un megaproyecto minero que importará una ciudad para 5.000 trabajadores directamente de China</h4>
+                        </a>
+                        <a href="detalle2.html" class="carousel-card">
+                            <img src="tpinfobae/fotomenem.png" alt="News 2">
+                            <h4>Hallaron muerto a un amigo de Martín Menem: la hipótesis de la viuda negra</h4>
+                        </a>
+                        <a href="detalle3.html" class="carousel-card">
+                            <img src="tpinfobae/fotofutbol.png" alt="News 3">
+                            <h4>Un prestigioso diario eligió los 10 mejores partidos en la historia de los Mundiales</h4>
+                        </a>
+                        <a href="#" class="carousel-card">
+                            <img src="tpinfobae/fotoindio.png" alt="News 4">
+                            <h4>La autopsia del Indio Solari determinó que murió de un ACV hemorrágico</h4>
+                        </a>
+                    </div>
+                </article>
+
+            </main>
+
+            <!-- Right Sidebar (3 Columns) -->
+            <aside class="sidebar">
+                <!-- Financial Cards -->
+                <div class="dollar-card">
+                    <div class="dollar-title">DÓLAR OFICIAL</div>
+                    <div class="dollar-val">$1.465</div>
+                    <div class="dollar-sub">=0,00% Últimas 24 hs</div>
+                </div>
+
+                <div class="dollar-card">
+                    <div class="dollar-title">DÓLAR TARJETA</div>
+                    <div class="dollar-val">$1.904,50</div>
+                    <div class="dollar-sub">=0,00% Últimas 24 hs</div>
+                </div>
+
+                <div class="dollar-card">
+                    <div class="dollar-title">DÓLAR BLUE</div>
+                    <div class="dollar-val">$1.455</div>
+                    <div class="dollar-sub">0,70% Últimas 24 hs</div>
+                </div>
+
+                <div class="dollar-card">
+                    <div class="dollar-title">DÓLAR MEP</div>
+                    <div class="dollar-val">$1.463,58</div>
+                    <div class="dollar-sub">0,14% Últimas 24 hs</div>
+                </div>
+
+                <div class="dollar-card">
+                    <div class="dollar-title">CONTADO CON LIQUI</div>
+                    <div class="dollar-val">$1.517,37</div>
+                    <div class="dollar-sub">0,26% Últimas 24 hs</div>
+                </div>
+
+                <div class="dollar-card">
+                    <div class="dollar-title">RIESGO PAÍS*</div>
+                    <div class="dollar-val">498</div>
+                    <div class="dollar-sub">0,00% Últimas 24 hs</div>
+                </div>
+
+                <!-- Resumen en 3 Minutos -->
+                <h3>RESUMEN DE ECONOMIA<br>EN 3 MINUTOS</h3>
+                <p class="sidebar-subtitle">Esto paso desde que te fuiste</p>
+
+                <div class="sidebar-card">
+                    <img src="historia/Instagram post - 11.png" alt="Historia 1">
+                    <div class="icon-overlay"><i class="fa-brands fa-instagram"></i></div>
+                </div>
+                <div class="sidebar-card">
+                    <img src="historia/Instagram post - 9.png" alt="Historia 2">
+                    <div class="icon-overlay"><i class="fa-brands fa-instagram"></i></div>
+                </div>
+
+                <p class="sidebar-link">Por si queres ver de nuevo</p>
+
+                <div class="sidebar-card">
+                    <img src="historia/Un senador libertario reveló que Adorni les explicó cuál es su situación judicial durante las reuniones en la Rosada.png" alt="Adorni">
+                    <div class="icon-overlay"><i class="fa-brands fa-instagram"></i></div>
+                </div>
+                <div class="sidebar-card">
+                    <video src="historia/Argentina volvió a entrenarse tras el triunfo ante Austria.mp4" autoplay loop muted></video>
+                    <div class="icon-overlay"><i class="fa-brands fa-instagram"></i></div>
+                </div>
+                <div class="sidebar-card">
+                    <img src="historia/3 (1).png" alt="Historia">
+                    <div class="icon-overlay"><i class="fa-brands fa-instagram"></i></div>
+                </div>
+
+            </aside>
+        </div>
+    </div>
+
+    <!-- SITE FOOTER -->
+    <footer class="resumen-footer">
+        <a href="index.html" class="logo-large">infobae</a>
+        <div class="social-icons">
+            <a href="#" class="social-icon" style="color: #0088cc;"><i class="fa-brands fa-telegram"></i></a>
+            <a href="#" class="social-icon" style="color: #0077b5;"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="social-icon" style="color: #1877f2;"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon" style="color: #000000;"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-icon" style="color: #E1306C;"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon" style="color: #FF0000;"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+    </footer>
+
+</body>
+</html>
